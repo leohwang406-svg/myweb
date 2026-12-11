@@ -150,4 +150,5 @@ printf "\n${GREEN}${BOLD}全部完成。${NC}\n"
 info "GitHub 已收到更新，Vercel 会自动开始部署，通常 1–2 分钟后线上生效。"
 info "仓库：https://github.com/leohwang406-svg/myweb"
 printf "\n按回车键关闭窗口…"
-read -r _
+read -r _ || true
+exit 0

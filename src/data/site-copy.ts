@@ -154,9 +154,9 @@ export const articles = {
   kicker: "Writing",
   title: "Articles",
   lede: "A small, slow-growing library. Notes are grouped by three subjects rather than by date, so you can start where your question is.",
-  status: "No notes yet · the first ones are being written",
+  status: "New notes are added here as they are written",
   band:
-    'The library is empty for now — the articles will appear under the column they belong to as they are written. If a question above is already yours, there is no need to wait for a note: <a href="/contact">write to me</a> and I will reply.',
+    'Notes appear under the column they belong to as they are written. If a question above is already yours, there is no need to wait for a note: <a href="/contact">write to me</a> and I will reply.',
   description:
     "Notes on cross-border family, inheritance, property and disputes in China, grouped into three clear columns.",
 };

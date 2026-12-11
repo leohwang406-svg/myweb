@@ -1,8 +1,16 @@
 ---
 import SiteLayout from '~/layouts/SiteLayout.astro';
+import { getCollection } from 'astro:content';
 import { site, columns, home } from '~/data/site-copy';
 
 const areas = home.areas;
+const posts = (await getCollection('post', ({ data }) => !data.draft)).sort(
+  (a, b) => (b.data.publishDate?.getTime() ?? 0) - (a.data.publishDate?.getTime() ?? 0)
+);
+const fmt = (d?: Date) =>
+  d
+    ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d)
+    : '';
 ---
 
 <SiteLayout
@@ -76,9 +84,26 @@ const areas = home.areas;
       </div>
 
       <h2 class="section-heading" id="notes"><span class="section-num">03</span> Notes</h2>
-      <div class="reading">
-        <p><Fragment set:html={home.notesEmpty} /></p>
-      </div>
+      {
+        posts.length > 0 ? (
+          <ul class="post-list">
+            {posts.slice(0, 3).map((p) => (
+              <li class="post-item">
+                <span class="post-meta">
+                  {p.data.category}
+                  {p.data.publishDate ? ` · ${fmt(p.data.publishDate)}` : ''}
+                </span>
+                <a class="post-title" href={`/articles/${p.id}`}>{p.data.title}</a>
+                {p.data.excerpt && <p class="post-excerpt">{p.data.excerpt}</p>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="reading">
+            <p><Fragment set:html={home.notesEmpty} /></p>
+          </div>
+        )
+      }
 
       <p class="back-link"><a href="/articles">All articles →</a> · <a href="/about">About me →</a></p>
     </div>

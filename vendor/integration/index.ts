@@ -28,8 +28,15 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
         const rawJsonConfig = (await loadConfig(_themeConfig)) as Config;
         const { SITE, I18N, METADATA, APP_BLOG, UI, ANALYTICS } = configBuilder(rawJsonConfig);
 
+        // Vercel injects the real public hostname into every build. Use it so
+        // sitemap.xml, robots.txt and canonical URLs point at the live site
+        // rather than the template's https://example.com placeholder.
+        // Locally (no Vercel env vars) we fall back to src/config.yaml.
+        const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+        const resolvedSite = vercelHost ? `https://${vercelHost}` : SITE.site;
+
         updateConfig({
-          site: SITE.site,
+          site: resolvedSite,
           base: SITE.base,
 
           trailingSlash: SITE.trailingSlash ? 'always' : 'never',

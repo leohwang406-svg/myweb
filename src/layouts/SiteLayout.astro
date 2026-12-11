@@ -28,6 +28,12 @@ const isActive = (href: string) =>
 
 const pageTitle = title ? `${title} — ${siteName}` : `${siteName} — ${tagline}`;
 const pageDescription = description || tagline;
+
+// Search-engine basics: a canonical URL on the real public hostname, plus
+// explicit index/follow and social preview tags. Locally we skip the
+// canonical so a localhost preview never advertises a placeholder domain.
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : '';
+const isPublicSite = !!canonicalUrl && !canonicalUrl.includes('example.com');
 ---
 
 <!doctype html>
@@ -37,6 +43,14 @@ const pageDescription = description || tagline;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="robots" content="index, follow" />
+    {isPublicSite && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    {isPublicSite && <meta property="og:url" content={canonicalUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>

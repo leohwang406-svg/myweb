@@ -90,7 +90,7 @@ export const home = {
   notesEmpty:
     'The library is being written. The first notes will appear here and in the <a href="/articles">articles section</a>, grouped by the three columns above rather than by date.',
   band:
-    'If your question is about a specific matter rather than a general rule, the <a href="/services">services page</a> describes the situations I can actually help with. For the wider picture — wills, trusts and family wealth across borders — there is a <a href="/estate-planning-and-family-wealth">note on estate planning and family wealth</a>. Or just <a href="/contact">write to me</a>.',
+    'If your question is about a specific matter rather than a general rule, the <a href="/services">services page</a> describes the situations I can actually help with. For the wider picture — wills, trusts and family wealth across borders — there is a <a href="/articles/estate-planning-and-family-wealth">note on estate planning and family wealth</a> in the <a href="/articles#family-and-inheritance">Family &amp; Inheritance column</a>. Or just <a href="/contact">write to me</a>.',
 
   areas: [
     {

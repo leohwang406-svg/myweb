@@ -10,13 +10,25 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
+const faqJsonLd = post.data.faqs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: post.data.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : null;
+
 const fmt = (d?: Date) =>
   d
     ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d)
     : '';
 ---
 
-<SiteLayout title={post.data.title} description={post.data.excerpt}>
+<SiteLayout title={post.data.seoTitle || post.data.title} description={post.data.excerpt}>
   <article class="narrow">
     <p class="post-meta">
       {post.data.category}
@@ -30,6 +42,10 @@ const fmt = (d?: Date) =>
       <Content />
     </div>
   </article>
+
+  {faqJsonLd && (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd).replace(/</g, '\\u003c')} />
+  )}
 
   <div class="narrow"><p class="back-link"><a href="/articles">← All articles</a></p></div>
 </SiteLayout>

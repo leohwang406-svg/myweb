@@ -64,6 +64,11 @@ const postCollection = defineCollection({
     tags: z.array(z.string()).optional(),
     author: z.string().optional(),
 
+    /** Optional search-friendly title; the on-page H1 keeps the post title. */
+    seoTitle: z.string().optional(),
+    /** Optional Q&A pairs, used to emit FAQPage structured data on the post page. */
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+
     metadata: metadataDefinition(),
   }),
 });

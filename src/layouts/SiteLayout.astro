@@ -27,14 +27,118 @@ const current = norm(Astro.url.pathname);
 const isActive = (href: string) =>
   href === '/' ? current === '/' : current === norm(href) || current.startsWith(norm(href) + '/');
 
-const pageTitle = title ? `${title} — ${siteName}` : `${siteName} — ${tagline}`;
-const pageDescription = description || tagline;
+const pageTitle = title
+  ? `${title} — ${siteName}`
+  : `${siteName} — Guangzhou Inheritance Lawyer & Estate Planning`;
+const pageDescription =
+  description ||
+  'Guangzhou inheritance lawyer Huang Tao advises families abroad on cross-border inheritance, estate planning, family wealth, trusts and the transfer of Chinese assets.';
 
 // Search-engine basics: a canonical URL on the real public hostname, plus
 // explicit index/follow and social preview tags. Locally we skip the
 // canonical so a localhost preview never advertises a placeholder domain.
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : '';
 const isPublicSite = !!canonicalUrl && !canonicalUrl.includes('example.com');
+
+// Structured data: who this is, where the practice sits, and what it covers.
+// Emitted only on the real public hostname, so a local preview never publishes
+// a placeholder domain as the identity of the practice.
+const siteRoot = isPublicSite ? Astro.site!.href.replace(/\/+$/, '') : '';
+const legalServiceId = `${siteRoot}/#legalservice`;
+const personId = `${siteRoot}/#huangtao`;
+const topics = [
+  'Cross-border inheritance in China',
+  'Estate planning for China-based assets',
+  'Family wealth and trusts',
+  'Transfer of Chinese assets',
+  'International divorce and marital property',
+  'Recognition of foreign wills and judgments',
+  'Repatriation of funds from China',
+];
+const navTitles: Record<string, string> = {
+  services: 'Services',
+  articles: 'Articles',
+  about: 'About',
+  contact: 'Contact',
+  'estate-planning-and-family-wealth': 'Estate Planning & Family Wealth',
+};
+const segments = Astro.url.pathname.split('/').filter(Boolean);
+const crumbs = segments.map((seg, i) => ({
+  '@type': 'ListItem',
+  position: i + 2,
+  name: navTitles[seg] || seg.replace(/-/g, ' '),
+  item: `${siteRoot}/${segments.slice(0, i + 1).join('/')}`,
+}));
+
+const jsonLd = isPublicSite
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'LegalService',
+          '@id': legalServiceId,
+          name: siteName,
+          url: siteRoot,
+          description:
+            'A Guangzhou-based legal practice advising families abroad on cross-border inheritance, estate planning, family wealth, trusts and the transfer of assets in China.',
+          telephone: site.phone,
+          email: site.email,
+          logo: `${siteRoot}/logo.svg`,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress:
+              '10/F, 11/F & 29/F, Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town, Tianhe District',
+            addressLocality: 'Guangzhou',
+            addressRegion: 'Guangdong',
+            addressCountry: 'CN',
+          },
+          areaServed: [
+            { '@type': 'City', name: 'Guangzhou' },
+            { '@type': 'City', name: 'Shenzhen' },
+            { '@type': 'City', name: 'Shanghai' },
+            { '@type': 'City', name: 'Beijing' },
+          ],
+          knowsAbout: topics,
+          employee: { '@id': personId },
+          parentOrganization: { '@type': 'Organization', name: site.firm, url: site.firmUrl },
+        },
+        {
+          '@type': 'Person',
+          '@id': personId,
+          name: 'Huang Tao',
+          jobTitle: 'Lawyer',
+          url: siteRoot,
+          worksFor: { '@id': legalServiceId },
+          alumniOf: { '@type': 'CollegeOrUniversity', name: 'Peking University Law School' },
+          hasCredential: {
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: "PRC lawyer's practising certificate",
+            identifier: '14401202410733620',
+          },
+          knowsAbout: topics,
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${siteRoot}/#website`,
+          url: siteRoot,
+          name: siteName,
+          inLanguage: 'en',
+          publisher: { '@id': personId },
+        },
+        ...(crumbs.length
+          ? [
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteRoot}/` },
+                  ...crumbs,
+                ],
+              },
+            ]
+          : []),
+      ],
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -49,6 +153,9 @@ const isPublicSite = !!canonicalUrl && !canonicalUrl.includes('example.com');
       <meta name="google-site-verification" content={SITE.googleSiteVerificationId} />
     )}
     {isPublicSite && <link rel="canonical" href={canonicalUrl} />}
+    {jsonLd && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={pageTitle} />
@@ -104,7 +211,8 @@ const isPublicSite = !!canonicalUrl && !canonicalUrl.includes('example.com');
             <span>{siteName} · {tagline}</span>
           </span>
           <span
-            ><a href="/services">Services</a> · <a href="/articles">Articles</a> · <a href="/about">About</a> ·
+            ><a href="/services">Services</a> · <a href="/articles">Articles</a> ·
+            <a href="/estate-planning-and-family-wealth">Estate Planning</a> · <a href="/about">About</a> ·
             <a href="/contact">Contact</a></span
           >
         </div>

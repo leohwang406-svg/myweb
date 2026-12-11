@@ -18,6 +18,16 @@ ok()   { printf "${GREEN}✓ %s${NC}\n" "$1"; }
 warn() { printf "${YELLOW}! %s${NC}\n" "$1"; }
 info() { printf "  %s\n" "$1"; }
 die()  { printf "\n${RED}${BOLD}✗ %s${NC}\n" "$1"; printf "\n按回车键关闭窗口…"; read -r _; exit 1; }
+# 这台机器经代理访问 GitHub 偶发 Empty reply / HTTP2 framing error；用 HTTP/1.1 并自动重试 3 次
+git_retry() {
+  local n=1
+  while [ "$n" -le 3 ]; do
+    git -c http.version=HTTP/1.1 "$@" && return 0
+    n=$((n + 1))
+    [ "$n" -le 3 ] && sleep 1
+  done
+  return 1
+}
 
 printf "${BOLD}Attorney Huang Tao · 一键发布${NC}\n"
 printf "项目目录：%s\n" "$PWD"
@@ -114,11 +124,11 @@ fi
 # ------------------------------------------------------------
 step "3/4 与 GitHub 同步"
 # ------------------------------------------------------------
-if ! git fetch -q origin "$BRANCH" 2>/tmp/myweb-fetch.err; then
+if ! git_retry fetch -q origin "$BRANCH" 2>/tmp/myweb-fetch.err; then
   cat /tmp/myweb-fetch.err
-  die "连不上 GitHub（网络或代理问题），请稍后重新双击本文件。本地提交已保存，不会丢。"
+  die "连不上 GitHub（网络或代理问题，已自动重试 3 次）。请稍后重新双击本文件。本地提交已保存，不会丢。"
 fi
-if ! git pull --rebase -q origin "$BRANCH" 2>/tmp/myweb-pull.err; then
+if ! git_retry pull --rebase -q origin "$BRANCH" 2>/tmp/myweb-pull.err; then
   cat /tmp/myweb-pull.err
   if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
     git rebase --abort 2>/dev/null
@@ -131,8 +141,8 @@ ok "已与远端同步"
 # ------------------------------------------------------------
 step "4/4 推送到 GitHub"
 # ------------------------------------------------------------
-if ! git push origin "$BRANCH"; then
-  die "推送失败。本地提交已保存，网络恢复后重新双击本文件即可。"
+if ! git_retry push origin "$BRANCH"; then
+  die "推送失败（已自动重试 3 次）。本地提交已保存，网络恢复后重新双击本文件即可。"
 fi
 ok "推送完成"
 

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>我的网站 · 控制台</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+  :root {
+    --paper: #f7f4ed;
+    --card: #fffdf8;
+    --ink: #2b2a27;
+    --muted: #77736a;
+    --line: #ded8ca;
+    --gold: #96783f;
+    --gold-soft: #f0e9d9;
+    --ok: #3f6b4a;
+    --bad: #a33a32;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .top {
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+    padding: 18px 0;
+  }
+  .shell { width: min(920px, calc(100% - 40px)); margin: 0 auto; }
+  .top .shell { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .top img { width: 38px; height: 38px; }
+  h1 { font-family: Georgia, "Songti SC", serif; font-size: 25px; margin: 0; letter-spacing: .01em; }
+  .badge {
+    margin-left: auto; font-size: 14px; padding: 6px 13px; border-radius: 3px;
+    background: var(--gold-soft); color: var(--gold); border: 1px solid #e2d7bd;
+  }
+  .badge.warn { background: #f7e9e5; color: var(--bad); border-color: #eacdc7; }
+  .intro { padding: 26px 0 6px; }
+  .intro h2 { font-family: Georgia, "Songti SC", serif; font-size: 30px; margin: 0 0 8px; font-weight: normal; }
+  .intro p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .tabs { display: flex; gap: 10px; margin: 24px 0 22px; flex-wrap: wrap; }
+  .tab {
+    flex: 1 1 200px; text-align: center; padding: 15px 10px; font-size: 18px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+    color: var(--ink); cursor: pointer; font-family: inherit;
+  }
+  .tab.active { background: var(--ink); color: #faf7ef; border-color: var(--ink); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+    padding: 26px 28px; margin-bottom: 20px;
+  }
+  .card h3 {
+    font-family: Georgia, "Songti SC", serif; font-weight: normal;
+    font-size: 21px; margin: 0 0 4px;
+  }
+  .card > p.note { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+  label { display: block; font-size: 16px; font-weight: 600; margin: 20px 0 7px; }
+  .hint { font-weight: normal; color: var(--muted); font-size: 14px; margin-left: 8px; }
+  input[type=text], select, textarea {
+    width: 100%; font-family: inherit; font-size: 16px; color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 3px;
+    padding: 11px 13px; line-height: 1.6;
+  }
+  textarea.body { min-height: 320px; resize: vertical; }
+  textarea.copy { min-height: 92px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .tip {
+    background: var(--gold-soft); border-left: 3px solid var(--gold);
+    padding: 12px 16px; font-size: 15px; margin: 18px 0 0; color: #5c523d;
+  }
+  .btn {
+    display: block; width: 100%; margin-top: 24px; padding: 17px;
+    font-family: inherit; font-size: 19px; cursor: pointer;
+    background: var(--gold); color: #fff; border: 0; border-radius: 4px;
+  }
+  .btn:disabled { background: #b9ae95; cursor: default; }
+  .btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line); font-size: 17px; padding: 13px; }
+  .btn.ghost { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-size: 15px; padding: 11px; }
+  .group-title {
+    font-family: Georgia, "Songti SC", serif; font-size: 19px; color: var(--gold);
+    border-bottom: 1px solid var(--line); padding-bottom: 7px; margin: 32px 0 4px;
+  }
+  .group-title:first-of-type { margin-top: 8px; }
+  .steps { display: flex; gap: 14px; flex-wrap: wrap; margin: 18px 0 0; }
+  .step { flex: 1 1 180px; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 16px; font-size: 15px; }
+  .step b { display: block; font-size: 17px; color: var(--gold); margin-bottom: 5px; }
+  .big-note {
+    background: var(--ink); color: #f7f2e6; border-radius: 4px; padding: 24px 26px; margin-bottom: 20px;
+  }
+  .big-note h3 { font-family: Georgia, "Songti SC", serif; font-weight: normal; font-size: 22px; margin: 0 0 8px; color: #e9d7ae; }
+  .big-note p { margin: 0; font-size: 16px; }
+  .result { display: none; border-radius: 4px; padding: 20px 24px; margin-bottom: 20px; }
+  .result.show { display: block; }
+  .result.ok { background: #eaf2e9; border: 1px solid #c5dcc4; }
+  .result.bad { background: #f9ece9; border: 1px solid #e9cdc7; }
+  .result.busy { background: var(--gold-soft); border: 1px solid #e2d7bd; }
+  .result h3 { font-size: 21px; margin: 0 0 6px; font-weight: 600; }
+  .result.ok h3 { color: var(--ok); }
+  .result.bad h3 { color: var(--bad); }
+  .result p { margin: 0; font-size: 15px; }
+  details { margin-top: 12px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--muted); }
+  pre {
+    white-space: pre-wrap; word-break: break-word; background: #fff;
+    border: 1px solid var(--line); padding: 12px; max-height: 320px; overflow: auto;
+    font-size: 12px; line-height: 1.55;
+  }
+  .foot { color: var(--muted); font-size: 14px; padding: 8px 0 45px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="shell">
+    <img src="/favicon.svg" alt="" />
+    <h1>我的网站 · 控制台</h1>
+    <span class="badge" id="status">正在检查…</span>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="intro">
+    <h2>不用记命令，也不用碰代码</h2>
+    <p>双击桌面上的「我的网站」图标打开这里 → 填一填 → 点一下按钮 → 网站就更新了。</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="article">① 写新文章</button>
+    <button class="tab" data-tab="copy">② 改网站文字</button>
+    <button class="tab" data-tab="help">③ 看效果 / 帮忙</button>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <!-- ① 写新文章 -->
+  <div class="panel active" id="panel-article">
+    <div class="card">
+      <h3>写一篇新文章</h3>
+      <p class="note">填好下面四项，点最底下那个按钮。之后构建检查、提交、上线全部自动完成。</p>
+
+      <label for="title">文章标题<span class="hint">建议英文，会变成网址</span></label>
+      <input type="text" id="title" placeholder="例如：What happens when a foreign heir inherits a flat in Guangzhou" />
+
+      <label for="category">放在哪个栏目</label>
+      <select id="category">
+        <option>Family &amp; Inheritance</option>
+        <option>Dispute Resolution</option>
+        <option>Notes from Practice</option>
+      </select>
+
+      <label for="excerpt">一句话摘要<span class="hint">选填，会显示在文章列表</span></label>
+      <input type="text" id="excerpt" placeholder="例如：The documents, the order of steps, and the tax point people miss." />
+
+      <label for="body">正文<span class="hint">直接粘贴文字即可</span></label>
+      <textarea class="body" id="body" placeholder="在这里粘贴或输入文章内容…"></textarea>
+
+      <div class="tip">
+        排版不用学：<b>空一行</b>就是另起一段；想加小标题，就在那一行开头写 <b>## </b>（两个井号加空格）。
+        网站是英文站，正文请用英文写。内容会先自动检查一遍，出问题不会推上线。
+      </div>
+
+      <button class="btn" id="publishArticle">发布这篇文章 →</button>
+      <p class="note" style="margin-top:14px;margin-bottom:0">输入的内容会自动暂存，不小心关掉页面也不会丢。</p>
+    </div>
+  </div>
+
+  <!-- ② 改网站文字 -->
+  <div class="panel" id="panel-copy">
+    <div class="card">
+      <h3>改网站上的文字</h3>
+      <p class="note">下面每个框对应网站上的一段英文。改完点最底下的按钮就上线；没改的框保持原样。</p>
+      <div id="copyFields"><p class="note">正在读取现有文字…</p></div>
+      <button class="btn" id="saveCopy">保存并上线 →</button>
+    </div>
+  </div>
+
+  <!-- ③ 看效果 / 帮忙 -->
+  <div class="panel" id="panel-help">
+    <div class="big-note">
+      <h3>最省事的办法</h3>
+      <p>不想自己填？直接在这个对话里把文章内容发给我，或者说一句「把首页标题改成…」「把电话换成…」，我改好、检查好并帮你上线，你什么都不用点。</p>
+    </div>
+
+    <div class="card">
+      <h3>看效果</h3>
+      <p class="note">第一个是本机预览（改完立刻能看到），第二个是 GitHub 上的仓库。</p>
+      <button class="btn secondary" onclick="window.open('http://127.0.0.1:4321/','_blank')">打开本机预览</button>
+      <button class="btn secondary" onclick="window.open('https://github.com/leohwang406-svg/myweb','_blank')">打开 GitHub 仓库</button>
+      <button class="btn ghost" id="republish">重新发布一次（网络不稳时重试）</button>
+    </div>
+
+    <div class="card">
+      <h3>以后每次怎么用</h3>
+      <div class="steps">
+        <div class="step"><b>第 1 步</b>在桌面找到「我的网站」图标，双击它。浏览器会自动打开这个页面。</div>
+        <div class="step"><b>第 2 步</b>写文章选①，改文字选②，填好内容。</div>
+        <div class="step"><b>第 3 步</b>点一下大按钮，看到绿色「已完成」就成功了；约 1–2 分钟后线上更新。</div>
+      </div>
+      <div class="tip">看到红色提示不用慌：东西都还在本地，不会丢。把红字截个图发到对话里，或者直接点「重新发布一次」。</div>
+    </div>
+
+    <div class="card">
+      <h3>哪些事还是要找我</h3>
+      <p class="note">换照片、改配色、改布局、加导航栏目、加新页面这类代码层改动，在对话里说一句最省事。</p>
+    </div>
+  </div>
+
+  <p class="foot">Attorney Huang Tao · 本工具只在这台电脑上运行，不收集任何内容。</p>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const result = $('#result');
+
+function showResult(kind, title, message, log) {
+  result.className = 'result show ' + kind;
+  result.innerHTML = '<h3>' + title + '</h3><p>' + message + '</p>' +
+    (log ? '<details><summary>查看详细过程</summary><pre></pre></details>' : '');
+  if (log) result.querySelector('pre').textContent = log;
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function refreshStatus() {
+  try {
+    const s = await (await fetch('/api/status')).json();
+    const b = $('#status');
+    b.className = 'badge' + (s.synced && !s.dirty ? '' : ' warn');
+    b.textContent = s.synced && !s.dirty
+      ? '✓ 已与线上同步 · ' + (s.posts ? s.posts + ' 篇文章' : '暂无文章')
+      : '有未发布的改动，点一下发布即可';
+  } catch { $('#status').textContent = '控制台未就绪'; }
+}
+
+/* 标签切换 */
+document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach((x) => x.classList.remove('active'));
+  t.classList.add('active');
+  $('#panel-' + t.dataset.tab).classList.add('active');
+  if (t.dataset.tab === 'copy') loadCopy();
+}));
+
+/* 草稿自动保存 */
+const DRAFT = 'myweb-console-draft';
+try {
+  const d = JSON.parse(localStorage.getItem(DRAFT) || '{}');
+  ['title','category','excerpt','body'].forEach((k) => { if (d[k]) $('#' + k).value = d[k]; });
+} catch {}
+['title','category','excerpt','body'].forEach((k) => $('#' + k).addEventListener('input', () => {
+  const d = {};
+  ['title','category','excerpt','body'].forEach((x) => (d[x] = $('#' + x).value));
+  localStorage.setItem(DRAFT, JSON.stringify(d));
+}));
+
+async function submit(url, payload, btn, doneTitle, doneMsg) {
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = '正在检查并发布，请稍等（约 1–2 分钟）…';
+  showResult('busy', '正在处理…', '先检查网站能不能正常构建，通过后才提交上线。请不要关闭这个页面。');
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const d = await r.json();
+    if (d.ok) {
+      showResult('ok', doneTitle, doneMsg(d), d.log || '');
+      if (url.includes('/article')) {
+        ['title','excerpt','body'].forEach((k) => ($('#' + k).value = ''));
+        localStorage.removeItem(DRAFT);
+      }
+    } else {
+      showResult('bad', '没有发布成功', (d.error || '发布过程被停止了，本地内容都还在，不会丢。把下面的红色提示发到对话里即可。'), d.log || '');
+    }
+  } catch (e) {
+    showResult('bad', '连不上控制台', '请重新双击桌面上的「我的网站」图标；如果还不行，直接把这句话发到对话里。');
+  }
+  btn.disabled = false;
+  btn.textContent = old;
+  refreshStatus();
+}
+
+/* ① 写文章 */
+$('#publishArticle').addEventListener('click', () => {
+  const title = $('#title').value.trim(), body = $('#body').value.trim();
+  if (!title) return showResult('bad', '还差一个标题', '请在最上面填上文章标题。');
+  if (!body) return showResult('bad', '正文还是空的', '请把文章内容粘贴到正文框里。');
+  submit('/api/article', {
+    title, body, category: $('#category').value, excerpt: $('#excerpt').value.trim(),
+  }, $('#publishArticle'), '✓ 文章已发布',
+    (d) => '文章已上线，网址是 /articles/' + (d.filename || '').replace(/\.md$/, '') + '。Vercel 通常 1–2 分钟后生效。');
+});
+
+/* ② 改网站文字 */
+let copyLoaded = false;
+async function loadCopy() {
+  if (copyLoaded) return;
+  try {
+    const d = await (await fetch('/api/copy')).json();
+    const box = $('#copyFields');
+    box.innerHTML = '';
+    let group = '';
+    d.fields.forEach((f) => {
+      if (f.group !== group) {
+        group = f.group;
+        const h = document.createElement('div');
+        h.className = 'group-title'; h.textContent = group;
+        box.appendChild(h);
+      }
+      const l = document.createElement('label');
+      l.textContent = f.label;
+      if (f.hint) { const s = document.createElement('span'); s.className = 'hint'; s.textContent = f.hint; l.appendChild(s); }
+      box.appendChild(l);
+      const el = document.createElement(f.multiline ? 'textarea' : 'input');
+      if (f.multiline) el.className = 'copy';
+      else el.type = 'text';
+      el.value = f.value; el.dataset.id = f.id; el.dataset.orig = f.value;
+      box.appendChild(el);
+    });
+    copyLoaded = true;
+  } catch { $('#copyFields').textContent = '读取失败，请重新双击桌面图标。'; }
+}
+$('#saveCopy').addEventListener('click', () => {
+  const values = {};
+  document.querySelectorAll('#copyFields [data-id]').forEach((el) => {
+    if (el.value.trim() !== el.dataset.orig) values[el.dataset.id] = el.value;
+  });
+  if (!Object.keys(values).length) return showResult('busy', '没有改动', '你还没有修改任何文字；改完再点「保存并上线」。');
+  submit('/api/copy', { values }, $('#saveCopy'), '✓ 文字已更新上线',
+    (d) => '共修改 ' + (d.changed || 0) + ' 处，已推送，Vercel 约 1–2 分钟后生效。');
+});
+
+/* ③ 重试 */
+$('#republish').addEventListener('click', () => submit('/api/publish', {}, $('#republish'), '✓ 发布完成', () => '已与 GitHub 同步并推送。'));
+
+refreshStatus();
+</script>
+</body>
+</html>

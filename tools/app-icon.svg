@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" rx="190" fill="#f2ecdc"/>
+  <rect x="112" y="112" width="800" height="800" rx="22" fill="none" stroke="#96783f" stroke-width="10"/>
+  <rect x="140" y="140" width="744" height="744" rx="10" fill="none" stroke="#96783f" stroke-width="3" opacity="0.75"/>
+  <circle cx="176" cy="176" r="10" fill="#96783f"/>
+  <circle cx="848" cy="176" r="10" fill="#96783f"/>
+  <circle cx="176" cy="848" r="10" fill="#96783f"/>
+  <circle cx="848" cy="848" r="10" fill="#96783f"/>
+  <text x="386" y="640" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="430" fill="#2b2a27">H</text>
+  <text x="650" y="640" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="430" fill="#96783f">T</text>
+  <rect x="352" y="722" width="320" height="7" fill="#96783f"/>
+</svg>

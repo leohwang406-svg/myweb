@@ -94,8 +94,19 @@ body {
   margin-top: 0.12rem;
 }
 
-.brand-mark .mark-frame {
+.brand-mark .mark-frame,
+.brand-mark .mark-rule {
   stroke: var(--gold);
+}
+
+.brand-mark .mark-frame-fine {
+  stroke: var(--gold);
+  opacity: 0.6;
+}
+
+.brand-mark .mark-dot,
+.brand-mark .mark-accent {
+  fill: var(--gold);
 }
 
 .brand-mark .mark-letters {

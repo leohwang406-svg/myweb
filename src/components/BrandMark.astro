@@ -13,20 +13,27 @@ const { class: extra = '' } = Astro.props;
   role="img"
   aria-label="Attorney Huang Tao"
 >
+  <rect class="mark-frame" x="2.5" y="2.5" width="35" height="35" fill="none" stroke-width="1.1" />
+  <rect class="mark-frame-fine" x="5.5" y="5.5" width="29" height="29" fill="none" stroke-width="0.5" />
   <path
-    class="mark-frame"
-    d="M2.5 11 V2.5 H11 M29 2.5 H37.5 V11 M37.5 29 V37.5 H29 M11 37.5 H2.5 V29"
-    fill="none"
-    stroke-width="1.4"
-    stroke-linecap="square"
+    class="mark-dot"
+    d="M5.5 5.5 h1.6 v1.6 h-1.6 z M32.9 5.5 h1.6 v1.6 h-1.6 z M5.5 32.9 h1.6 v1.6 h-1.6 z M32.9 32.9 h1.6 v1.6 h-1.6 z"
   />
   <text
     class="mark-letters"
-    x="20"
-    y="25.7"
+    x="14.6"
+    y="25.6"
     text-anchor="middle"
     font-family="Georgia, 'Times New Roman', serif"
-    font-size="16"
-    letter-spacing="0.2">HT</text
+    font-size="17">H</text
   >
+  <text
+    class="mark-accent"
+    x="26.6"
+    y="25.6"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="17">T</text
+  >
+  <path class="mark-rule" d="M13.5 30.5 H26.5" fill="none" stroke-width="0.9" stroke-linecap="square" />
 </svg>

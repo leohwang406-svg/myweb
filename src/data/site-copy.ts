@@ -74,7 +74,7 @@ export const columns = [
 /* 首页 */
 export const home = {
   kicker: "Introduction",
-  title: "A place to understand your issues in China.",
+  title: "A place to make sense of the China side of things.",
   eyebrow: "Guangzhou · China",
   lede: "I'm Huang Tao, a lawyer in Guangzhou. I help people abroad deal with family, property and inheritance matters in China — in plain language, one step at a time.",
   body: "Most questions that reach me are practical ones: which documents are needed, in what order things happen, and how a Chinese asset fits into a divorce, an estate or a plan made overseas. This site is where I write down the answers I find myself giving more than once.",

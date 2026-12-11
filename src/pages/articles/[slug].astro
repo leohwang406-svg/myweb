@@ -1,0 +1,35 @@
+---
+import SiteLayout from '~/layouts/SiteLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('post', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = (d?: Date) =>
+  d
+    ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d)
+    : '';
+---
+
+<SiteLayout title={post.data.title} description={post.data.excerpt}>
+  <article>
+    <p class="post-meta">
+      {post.data.category}
+      {post.data.publishDate ? ` · ${fmt(post.data.publishDate)}` : ''}
+    </p>
+    <h1 class="page-title">{post.data.title}</h1>
+
+    <div class="reading">
+      {post.data.excerpt && <p class="lede">{post.data.excerpt}</p>}
+      <hr />
+      <Content />
+    </div>
+  </article>
+
+  <p class="back-link"><a href="/articles">← All articles</a></p>
+</SiteLayout>

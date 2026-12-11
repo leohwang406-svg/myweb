@@ -1,0 +1,156 @@
+---
+import '~/assets/styles/site.css';
+import BrandMark from '~/components/BrandMark.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = '', description = '' } = Astro.props;
+
+const siteName = 'Attorney Huang Tao';
+const tagline = 'Plain notes on cross-border family and estate matters in China, for readers abroad.';
+
+const nav = [
+  { text: 'Home', href: '/' },
+  { text: 'Articles', href: '/articles' },
+  { text: 'About', href: '/about' },
+  { text: 'Contact', href: '/contact' },
+];
+
+const norm = (p: string) => p.replace(/\/+$/, '') || '/';
+const current = norm(Astro.url.pathname);
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current === norm(href) || current.startsWith(norm(href) + '/');
+
+const pageTitle = title ? `${title} — ${siteName}` : `${siteName} — ${tagline}`;
+const pageDescription = description || tagline;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        try {
+          if (localStorage.getItem('cna-theme') === 'dark') d.classList.add('dark');
+          var s = parseFloat(localStorage.getItem('cna-font-scale'));
+          if (!isNaN(s)) d.style.setProperty('--reading-scale', String(Math.min(1.35, Math.max(0.85, s))));
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <BrandMark />
+          <span class="brand-text">
+            <span class="brand-name">Attorney Huang Tao<span class="dot">.</span></span>
+            <span class="brand-tagline">{tagline}</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.text}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span class="footer-brand">
+          <BrandMark class="brand-mark-footer" />
+          <span>{siteName} · {tagline}</span>
+        </span>
+        <span
+          ><a href="/articles">Articles</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></span
+        >
+      </div>
+    </footer>
+
+    <div class="reading-tools" role="group" aria-label="Reading tools">
+      <button type="button" id="rt-smaller" aria-label="Decrease text size" title="Smaller text">A&minus;</button>
+      <button type="button" id="rt-larger" aria-label="Increase text size" title="Larger text">A+</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="rt-theme" aria-label="Toggle dark reading mode" title="Toggle dark reading mode">
+        <svg class="rt-moon" viewBox="0 0 24 24" aria-hidden="true"
+          ><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7z"></path></svg
+        >
+        <svg class="rt-sun" viewBox="0 0 24 24" aria-hidden="true"
+          ><circle cx="12" cy="12" r="4"></circle><path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          ></path></svg
+        >
+      </button>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const KEY_THEME = 'cna-theme';
+      const KEY_SCALE = 'cna-font-scale';
+      const MIN = 0.85;
+      const MAX = 1.35;
+      const STEP = 0.075;
+
+      const clamp = (n: number) => Math.min(MAX, Math.max(MIN, Math.round(n * 1000) / 1000));
+      const writeStore = (k: string, v: string) => {
+        try {
+          localStorage.setItem(k, v);
+        } catch (e) {}
+      };
+
+      let scale = clamp(parseFloat(root.style.getPropertyValue('--reading-scale')) || 1);
+
+      function applyScale(v: number) {
+        scale = clamp(v);
+        root.style.setProperty('--reading-scale', String(scale));
+        writeStore(KEY_SCALE, String(scale));
+        const minus = document.getElementById('rt-smaller') as HTMLButtonElement | null;
+        const plus = document.getElementById('rt-larger') as HTMLButtonElement | null;
+        if (minus) minus.disabled = scale <= MIN + 0.001;
+        if (plus) plus.disabled = scale >= MAX - 0.001;
+      }
+
+      applyScale(scale);
+      document.getElementById('rt-smaller')?.addEventListener('click', () => applyScale(scale - STEP));
+      document.getElementById('rt-larger')?.addEventListener('click', () => applyScale(scale + STEP));
+
+      const themeBtn = document.getElementById('rt-theme');
+      function syncThemeLabel() {
+        const dark = root.classList.contains('dark');
+        const label = dark ? 'Switch to light paper' : 'Switch to dark reading mode';
+        themeBtn?.setAttribute('aria-pressed', String(dark));
+        themeBtn?.setAttribute('title', label);
+        themeBtn?.setAttribute('aria-label', label);
+        document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', dark ? 'dark' : 'light');
+      }
+
+      syncThemeLabel();
+      themeBtn?.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark');
+        writeStore(KEY_THEME, dark ? 'dark' : 'light');
+        syncThemeLabel();
+      });
+    </script>
+  </body>
+</html>

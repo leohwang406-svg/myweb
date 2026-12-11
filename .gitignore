@@ -26,3 +26,7 @@ pnpm-lock.yaml
 pnpm-workspace.yaml
 
 .astro
+
+# local rollback backups (never publish)
+_original-backup/
+*.log

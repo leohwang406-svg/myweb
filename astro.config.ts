@@ -26,6 +26,10 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
 export default defineConfig({
   output: 'static',
 
+  // The floating reading toolbar sits in the bottom-right corner; hide the
+  // Astro dev toolbar so the two never overlap while previewing locally.
+  devToolbar: { enabled: false },
+
   // Prefetch links as they enter the viewport for snappier navigations
   // (works together with <ClientRouter />, which enables prefetch by default).
   prefetch: {

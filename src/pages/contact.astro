@@ -1,81 +1,47 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import ContactUs from '~/components/widgets/Contact.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-
-const metadata = {
-  title: 'Contact',
-  description:
-    'Contact page demo built with AstroWind: a form, contact details and support links in one accessible layout.',
-};
+import SiteLayout from '~/layouts/SiteLayout.astro';
 ---
 
-<Layout metadata={metadata}>
-  <!-- HeroText Widget ******************* -->
+<SiteLayout
+  title="Contact"
+  description="Contact Huang Tao, a Guangzhou lawyer working on cross-border family, inheritance and estate matters."
+>
+  <p class="page-kicker">Contact</p>
+  <h1 class="page-title">Get in touch</h1>
 
-  <HeroText tagline="Contact" title="Let's Connect!" />
+  <div class="reading">
+    <p class="lede">
+      If you have a family, property or estate matter in China, or a question about something you have read here, write
+      to me.
+    </p>
+    <p class="contact-line"><a href="mailto:leohwang@etrlawfirm.com">leohwang@etrlawfirm.com</a></p>
+    <p>
+      I read every message, and I reply to every one of them. If a question needs more than a short answer, I will say
+      so plainly and tell you what the next step would be.
+    </p>
+  </div>
 
-  <ContactUs
-    id="form"
-    title="Drop us a message today!"
-    subtitle="For quicker answers, explore our FAQs section. You may find the solution you're looking  for right there! If not, our support team is delighted to help you."
-    inputs={[
-      {
-        type: 'text',
-        name: 'name',
-        label: 'Name',
-      },
-      {
-        type: 'email',
-        name: 'email',
-        label: 'Email',
-      },
-    ]}
-    textarea={{
-      label: 'Message',
-    }}
-    disclaimer={{
-      label:
-        'By submitting this contact form, you acknowledge and agree to the collection of your personal information.',
-    }}
-    description="Our support team typically responds within 24 business hours."
-  />
+  <h2 class="section-heading">Details</h2>
+  <div class="fact-list">
+    <div class="fact-row">
+      <div class="fact-label">Telephone</div>
+      <div class="fact-value"><a href="tel:+8615600661857">+86 156 0066 1857</a></div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Firm</div>
+      <div class="fact-value">
+        ETR Law Firm ·
+        <a href="https://www.etrlawfirm.com" target="_blank" rel="noopener noreferrer">www.etrlawfirm.com</a>
+      </div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Office</div>
+      <div class="fact-value">
+        11/F, Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town, Tianhe District, Guangzhou,
+        Guangdong, China
+      </div>
+    </div>
+  </div>
 
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="We are here to help!"
-    items={[
-      {
-        title: 'General support',
-        description: `Chat with us for inquiries related to account management, website navigation, payment issues, accessing purchased templates or general questions about the website's functionality.`,
-      },
-      {
-        title: 'Contact sales',
-        description:
-          'Chat with us for questions about purchases, customization options, licensing for commercial use, inquiries about specific template, etc.',
-      },
-      {
-        title: 'Technical support',
-        description:
-          'Chat with us when facing issues like template installation, problems editing difficulties, compatibility issues with software or download errors, or other technical challenges related to using the templates.',
-      },
-      {
-        title: 'Phone',
-        description: '+1 (234) 567-890',
-        icon: 'tabler:headset',
-      },
-      {
-        title: 'Email',
-        description: 'contact@support.com',
-        icon: 'tabler:mail',
-      },
-      {
-        title: 'Location',
-        description: '1234 Lorem Ipsum St, 12345, Miami, EEUU',
-        icon: 'tabler:map-pin',
-      },
-    ]}
-  />
-</Layout>
+  <p class="back-link"><a href="/">← Back home</a></p>
+</SiteLayout>

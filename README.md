@@ -43,7 +43,9 @@ tags: []
 | `Dispute Resolution` | 合同、侵权、股权等在中国的争议解决 |
 | `Notes from Practice` | 执业随记、阅读与写作 |
 
-改完文章直接双击 `publish.command` 即可。文章列表和首页都会自动按 `publishDate` 更新。
+改完文章直接双击 `publish.command` 即可。文章列表和首页都会自动按 `publishDate` 更新。文章页由 `src/pages/articles/[slug].astro` 自动生成，不需要手工建页面。
+
+> 目前 `src/data/post/` 是空的：示例文章已全部移入 `_original-backup/removed-posts-v4/`，网站显示「第一篇正在写」的空状态。放入第一个 `.md` 后，对应栏目会自动出现文章。
 
 ## 本地预览
 
@@ -61,17 +63,18 @@ npm run dev
 | 路径 | 作用 |
 | --- | --- |
 | `src/data/post/` | 文章正文（Markdown） |
-| `src/pages/` | 首页、文章列表、文章页、About、Contact |
+| `src/pages/` | 首页、Services、文章列表、文章页、About、Contact |
 | `src/layouts/SiteLayout.astro` | 全站框架：导航、页脚、站名副标题、阅读工具条脚本 |
 | `src/assets/styles/site.css` | 全部视觉样式（纸质配色、深色模式、字号调节） |
 | `src/config.yaml` | 站点名称、SEO 描述、域名等 |
 | `src/navigation.ts` | 导航与页脚文字 |
-| `public/` | logo.svg、favicon.svg、portrait.jpg、robots.txt 等静态资源 |
+| `public/` | logo.svg、favicon.svg、portrait.jpg、ctf-finance-centre.jpg、robots.txt 等静态资源 |
+| `public/ctf-finance-centre.jpg` | 广州周大福金融中心照片，作者 xiquinhosilva，CC BY 4.0，来自 Wikimedia Commons；页面图注已署名，调整过尺寸与色调 |
 | `publish.command` | 一键发布脚本 |
 | `_original-backup/` | 历次改造前的备份，**不会上传**（已在 .gitignore 中） |
 
 ## 上线前待办
 
 - `src/config.yaml` 里的站点域名目前仍是占位 `https://example.com`，上线前换成真实域名。
-- `src/data/post/` 里现有文章是排版样稿（文件头有 `SAMPLE POST` 注释），应逐步替换为真实文章。
+- `src/data/post/` 目前为空，等待发布第一篇文章。
 - 确认 Vercel 已关联 `leohwang406-svg/myweb` 仓库的 `main` 分支。

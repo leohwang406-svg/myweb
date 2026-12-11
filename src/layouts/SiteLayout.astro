@@ -14,6 +14,7 @@ const tagline = 'Plain notes on cross-border family and estate matters in China,
 
 const nav = [
   { text: 'Home', href: '/' },
+  { text: 'Services', href: '/services' },
   { text: 'Articles', href: '/articles' },
   { text: 'About', href: '/about' },
   { text: 'Contact', href: '/contact' },
@@ -78,13 +79,19 @@ const pageDescription = description || tagline;
 
     <footer class="site-footer">
       <div class="wrap">
-        <span class="footer-brand">
-          <BrandMark class="brand-mark-footer" />
-          <span>{siteName} · {tagline}</span>
-        </span>
-        <span
-          ><a href="/articles">Articles</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></span
-        >
+        <div class="footer-top">
+          <span class="footer-brand">
+            <BrandMark class="brand-mark-footer" />
+            <span>{siteName} · {tagline}</span>
+          </span>
+          <span
+            ><a href="/services">Services</a> · <a href="/articles">Articles</a> · <a href="/about">About</a> ·
+            <a href="/contact">Contact</a></span
+          >
+        </div>
+        <div class="footer-bottom">
+          Chinese Lawyer in Guangzhou, Shenzhen, Shanghai and Beijing · © 2026. All Rights Reserved.
+        </div>
       </div>
     </footer>
 

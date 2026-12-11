@@ -1,0 +1,207 @@
+---
+import SiteLayout from '~/layouts/SiteLayout.astro';
+
+const groups = [
+  {
+    id: 'marriage-and-divorce',
+    title: 'Marriage & Divorce',
+    note: 'When a marriage touches two countries, the paperwork usually matters before the argument does.',
+    items: [
+      {
+        title: 'A Spanish national divorcing a Chinese national, with a settlement agreement that divides property in China',
+        body: 'Drafting the divorce agreement so that the Chinese assets are described in a way the local registry and courts will accept; checking which clauses need separate notarisation, translation or apostille/consular legalisation; and setting out how the agreement will be used both in China and abroad.',
+        tag: 'Drafting · Property division · Recognition',
+      },
+      {
+        title: 'A foreign national marrying a Chinese partner in Guangzhou',
+        body: 'Confirming which identity, marital-status and single-status documents are required, how they are legalised and translated, and what the registration office will actually ask to see on the day.',
+        tag: 'Marriage registration · Legalisation',
+      },
+      {
+        title: 'Divorce proceedings in China while one party lives abroad',
+        body: 'Preparing a power of attorney and consular-legalised documents so I can appear on that party’s behalf, dealing with service of documents overseas, and keeping the case moving without repeated trips to China.',
+        tag: 'Litigation · Power of attorney',
+      },
+      {
+        title: 'Prenuptial or postnuptial agreements covering Chinese property and bank accounts',
+        body: 'Drafting an agreement that fits the formalities of Chinese law, so that a flat in Guangzhou or an account held in China is dealt with in terms a Chinese court or registry can apply.',
+        tag: 'Marital property agreements',
+      },
+      {
+        title: 'Arrangements for children across borders',
+        body: 'Custody, visitation and maintenance terms that work in two legal systems, and the documents needed when an arrangement made abroad has to be recognised or enforced in China.',
+        tag: 'Children · Cross-border enforcement',
+      },
+    ],
+  },
+  {
+    id: 'inheritance-and-estates',
+    title: 'Inheritance & Estate Administration',
+    note: 'The practical chain of proving who inherits, taking title, and dealing with what is left behind.',
+    items: [
+      {
+        title: 'A US citizen inheriting a flat in Guangzhou, then selling it and remitting the proceeds',
+        body: 'The full chain: establishing heirship and the applicable law, legalising and translating the death certificate and kinship documents, obtaining the inheritance notarisation, transferring the title at the real-estate registry, dealing with tax on the sale, and completing the foreign-exchange formalities so the money can be remitted abroad.',
+        tag: 'Heirship · Notarisation · Sale · Repatriation',
+      },
+      {
+        title: 'Intestate succession where the family is spread across several countries',
+        body: 'Working out the class of heirs under Chinese conflict-of-laws rules, collecting proof of kinship from overseas, and putting together one consistent set of documents for the notary and the registry.',
+        tag: 'Intestacy · Kinship evidence',
+      },
+      {
+        title: 'A will made abroad that disposes of assets in China',
+        body: 'Reviewing its form and wording against Chinese requirements, advising what additional documents or a separate Chinese will are needed, and handling the steps to give it effect here.',
+        tag: 'Wills · Conflict of laws',
+      },
+      {
+        title: 'An estate that includes more than property',
+        body: 'Chinese bank accounts, shareholdings in a mainland company, vehicles, insurance and pension balances — each has its own office, its own documents and its own order of work.',
+        tag: 'Bank accounts · Equity · Multiple assets',
+      },
+      {
+        title: 'Renunciation, estate division agreements and coordination between heirs',
+        body: 'Drafting renunciation and division documents, and managing signatures, legalisation and timing when heirs are in different time zones and cannot attend in person.',
+        tag: 'Renunciation · Estate division',
+      },
+    ],
+  },
+  {
+    id: 'property-and-funds',
+    title: 'Property & Repatriation of Funds',
+    note: 'For owners who are abroad and cannot simply sign at a counter in Guangzhou.',
+    items: [
+      {
+        title: 'Selling a Guangzhou property from overseas without travelling to China',
+        body: 'A notarised and legalised power of attorney, title and encumbrance checks, review of the sale contract, coordination with the agent and buyer, settlement of taxes and fees, and registration of the transfer.',
+        tag: 'Remote sale · Power of attorney',
+      },
+      {
+        title: 'Property obtained through inheritance or divorce, then sold',
+        body: 'Completing the transfer into the client’s name first, then the sale, and making sure the foreign-exchange paperwork follows the actual source of the funds rather than a generic template.',
+        tag: 'Transfer before sale',
+      },
+      {
+        title: 'Remitting sale proceeds, rent, compensation or an inheritance share out of China',
+        body: 'Assembling the tax and source-of-funds documents the bank and the foreign-exchange authority require, and answering the questions that typically come back on the first submission.',
+        tag: 'Foreign exchange · Tax documents',
+      },
+      {
+        title: 'Checking what a client actually owns before any transaction',
+        body: 'Title searches, mortgages and seizures, registration history, and whether a spouse or co-heir must join the documents before a sale can proceed.',
+        tag: 'Due diligence',
+      },
+    ],
+  },
+  {
+    id: 'planning-and-disputes',
+    title: 'Planning & Disputes in China',
+    note: 'Arrangements made in advance, and cases that have already become contested.',
+    items: [
+      {
+        title: 'Planning for China-based assets alongside a will, trust or estate plan made abroad',
+        body: 'Checking whether an overseas arrangement will be recognised here, and putting the Chinese-side documents — a will, lifetime gifts, or a guardianship arrangement — in place so the two do not contradict each other.',
+        tag: 'Estate planning · Cross-border coherence',
+      },
+      {
+        title: 'Inheritance and will disputes before the courts in Guangzhou',
+        body: 'Challenging or defending a will, disputes among heirs, division of jointly owned property, and claims to assets that have already been transferred to someone else.',
+        tag: 'Succession litigation',
+      },
+      {
+        title: 'Contract, tort and shareholder disputes in China',
+        body: 'Unpaid invoices under a cross-border supply contract, a personal-injury or product-liability claim arising in China, and shareholder or equity disputes in a mainland company — from pre-action assessment and evidence to litigation and enforcement.',
+        tag: 'Contract · Tort · Shareholder disputes',
+      },
+      {
+        title: 'Enforcing a foreign judgment or award, or a Chinese one abroad',
+        body: 'Assessing at the outset whether a result can actually be enforced where the assets are, and choosing the route that avoids winning a case that cannot be collected.',
+        tag: 'Recognition & enforcement',
+      },
+    ],
+  },
+];
+---
+
+<SiteLayout
+  title="Services"
+  description="Specific cross-border family, inheritance, property and dispute situations in China that Huang Tao can help with."
+>
+  <p class="page-kicker">Services</p>
+  <h1 class="page-title">What I can help with</h1>
+
+  <div class="page-grid">
+    <div class="page-main">
+      <div class="reading">
+        <p class="lede">
+          Rather than a list of practice areas, here are concrete situations. If your own question looks like one of
+          them — or sits somewhere between two — write to me and I will tell you plainly whether I can help.
+        </p>
+      </div>
+
+      {
+        groups.map((group, i) => (
+          <section class="service-group" id={group.id}>
+            <h2 class="section-heading">
+              <span class="section-num">{String(i + 1).padStart(2, '0')}</span> {group.title}
+            </h2>
+            <p class="section-note">{group.note}</p>
+            <ul class="scenario-list">
+              {group.items.map((item, j) => (
+                <li class="scenario">
+                  <span class="scenario-num">{String(i + 1).padStart(2, '0')}.{String(j + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                    <span class="tag">{item.tag}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <div class="band">
+        <p>
+          Most of these matters start with the same question: which documents exist, and which ones will the Chinese
+          side accept. If you send me a short description of your situation, I will reply and tell you what the first
+          step would be. <a href="/contact">Get in touch →</a>
+        </p>
+      </div>
+
+      <p class="back-link"><a href="/">← Back home</a> · <a href="/articles">Browse the articles →</a></p>
+    </div>
+
+    <aside class="page-side">
+      <div class="side-card side-toc">
+        <h3>On this page</h3>
+        {groups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
+      </div>
+
+      <div class="side-card tinted">
+        <h3>How to start</h3>
+        <span class="side-label">Tell me</span>
+        <span class="side-value">
+          Your nationality and where you live; where the assets or the other party are; and which documents you already
+          have.
+        </span>
+        <span class="side-label">I will reply</span>
+        <span class="side-value">
+          With an honest view of whether I can help, the likely order of steps, and what is needed first.
+        </span>
+        <a href="mailto:leohwang@etrlawfirm.com">leohwang@etrlawfirm.com</a>
+      </div>
+
+      <div class="side-card">
+        <h3>Office</h3>
+        <span class="side-label">Guangzhou</span>
+        <span class="side-value">
+          10/F, 11/F &amp; 29/F, Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town, Tianhe District
+        </span>
+        <span class="side-label">Also in</span>
+        <span class="side-value">Shenzhen · Shanghai · Beijing</span>
+      </div>
+    </aside>
+  </div>
+</SiteLayout>

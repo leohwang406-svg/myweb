@@ -9,95 +9,134 @@ import SiteLayout from '~/layouts/SiteLayout.astro';
   <p class="page-kicker">About</p>
   <h1 class="page-title">About me</h1>
 
-  <div class="profile">
-    <img class="portrait" src="/portrait.jpg" alt="Portrait of Huang Tao" width="640" height="640" />
-    <div class="profile-text">
-      <p class="profile-name">Huang Tao</p>
-      <p class="profile-role">
-        Lawyer, ETR Law Firm · Guangzhou, China<br />
-        Cross-border family and succession matters
-      </p>
-    </div>
-  </div>
-
-  <div class="reading">
-    <p class="lede">
-      I'm a lawyer practising in Guangzhou with ETR Law Firm. Most of my work sits where a family matter crosses a
-      border — a marriage, a divorce, an inheritance, a property in China, or money that needs to move out of it.
-    </p>
-    <p>
-      The people I write for are usually abroad when the question reaches them. They may have inherited a flat in
-      Guangzhou, be going through a divorce that touches assets in two countries, or simply be trying to work out which
-      documents the Chinese side will actually ask for. What they tend to need first is not an argument but a map: what
-      happens, in what order, and which piece of paper matters.
-    </p>
-  </div>
-
-  <h2 class="section-heading">At a glance</h2>
-  <div class="fact-list">
-    <div class="fact-row">
-      <div class="fact-label">Firm</div>
-      <div class="fact-value">
-        ETR Law Firm ·
-        <a href="https://www.etrlawfirm.com" target="_blank" rel="noopener noreferrer">www.etrlawfirm.com</a>
-        <span class="fact-note">Guangzhou, Guangdong, China</span>
+  <div class="page-grid">
+    <div class="page-main">
+      <div class="profile">
+        <img class="portrait" src="/portrait.jpg" alt="Portrait of Huang Tao" width="640" height="640" />
+        <div class="profile-text">
+          <p class="profile-name">Huang Tao</p>
+          <p class="profile-role">
+            Lawyer, ETR Law Firm · Guangzhou, China<br />
+            Cross-border family and succession matters
+          </p>
+        </div>
       </div>
-    </div>
-    <div class="fact-row">
-      <div class="fact-label">Education</div>
-      <div class="fact-value">
-        LL.B., Peking University Law School
-        <span class="fact-note">
-          Peking University is ranked 13th in the world and 1st in mainland China in the QS World University Rankings
-          2027 (overall university ranking, released June 2026).
-        </span>
+
+      <div class="reading">
+        <p class="lede">
+          I'm a lawyer practising in Guangzhou with ETR Law Firm. Most of my work sits where a family matter crosses a
+          border — a marriage, a divorce, an inheritance, a property in China, or money that needs to move out of it.
+        </p>
+        <p>
+          The people I write for are usually abroad when the question reaches them. They may have inherited a flat in
+          Guangzhou, be going through a divorce that touches assets in two countries, or simply be trying to work out
+          which documents the Chinese side will actually ask for. What they tend to need first is not an argument but a
+          map: what happens, in what order, and which piece of paper matters.
+        </p>
       </div>
+
+      <h2 class="section-heading"><span class="section-num">01</span> At a glance</h2>
+      <div class="fact-list">
+        <div class="fact-row">
+          <div class="fact-label">Firm</div>
+          <div class="fact-value">
+            ETR Law Firm ·
+            <a href="https://www.etrlawfirm.com" target="_blank" rel="noopener noreferrer">www.etrlawfirm.com</a>
+            <span class="fact-note">Guangzhou, Guangdong, China</span>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Education</div>
+          <div class="fact-value">
+            LL.B., Peking University Law School
+            <span class="fact-note">
+              Peking University is ranked 13th in the world and 1st in mainland China in the QS World University
+              Rankings 2027 (overall university ranking, released June 2026).
+            </span>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Based in</div>
+          <div class="fact-value">Guangzhou, China</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Offices</div>
+          <div class="fact-value">Guangzhou (headquarters) · Shenzhen · Shanghai · Beijing</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Office address</div>
+          <div class="fact-value">
+            10/F, 11/F &amp; 29/F, Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town, Tianhe
+            District, Guangzhou, Guangdong, China
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Admission</div>
+          <div class="fact-value">PRC lawyer's practising certificate No. 14401202410733620</div>
+        </div>
+      </div>
+
+      <h2 class="section-heading"><span class="section-num">02</span> The firm</h2>
+      <div class="reading">
+        <p>
+          I practise with
+          <a href="https://www.etrlawfirm.com" target="_blank" rel="noopener noreferrer">ETR Law Firm</a>, headquartered
+          in Guangzhou. It is one of the largest law firms in South China: as of early 2026 the firm has 34 offices in
+          China and abroad and around 1,900 people, including 947 lawyers at its Guangzhou headquarters. It works
+          across practice areas and languages for clients at home and overseas.
+        </p>
+        <p>
+          My own desk is in Guangzhou, on the 10th, 11th and 29th floors of the Chow Tai Fook Finance Centre in
+          Zhujiang New Town. The firm also has offices in Shenzhen, Shanghai and Beijing, so a matter that reaches
+          beyond one city can usually stay with the same team.
+        </p>
+      </div>
+
+      <h2 class="section-heading"><span class="section-num">03</span> Getting in touch</h2>
+      <div class="reading">
+        <p>
+          If something here is unclear, or you think I have got something wrong, I would rather hear about it. The
+          <a href="/contact">contact page</a> has my details, and I read and reply to every message.
+        </p>
+      </div>
+
+      <p class="back-link"><a href="/services">See the services →</a> · <a href="/articles">Browse the articles →</a></p>
     </div>
-    <div class="fact-row">
-      <div class="fact-label">Based in</div>
-      <div class="fact-value">Guangzhou, China</div>
-    </div>
-    <div class="fact-row">
-      <div class="fact-label">Offices</div>
-      <div class="fact-value">Guangzhou (headquarters) · Shenzhen · Shanghai · Beijing</div>
-    </div>
-    <div class="fact-row">
-      <div class="fact-label">Admission</div>
-      <div class="fact-value">PRC lawyer's practising certificate No. 14401202410733620</div>
-    </div>
+
+    <aside class="page-side">
+      <div class="side-card">
+        <h3>Where I work</h3>
+        <figure class="figure" style="margin: 0 0 0.8rem;">
+          <img
+            src="/ctf-finance-centre.jpg"
+            alt="Chow Tai Fook Finance Centre (East Tower), Zhujiang New Town, Guangzhou"
+            width="505"
+            height="900"
+            loading="lazy"
+          />
+          <figcaption>
+            Chow Tai Fook Finance Centre, Guangzhou.<br />
+            Photo: xiquinhosilva,
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, via Wikimedia Commons (toned).
+          </figcaption>
+        </figure>
+        <span class="side-label">Our floors</span>
+        <span class="side-value">10/F · 11/F · 29/F</span>
+      </div>
+
+      <div class="side-card tinted">
+        <h3>Firm offices</h3>
+        <span class="side-value">Guangzhou (headquarters) · Shenzhen · Shanghai · Beijing</span>
+      </div>
+
+      <div class="side-card side-toc">
+        <h3>Elsewhere</h3>
+        <a href="/services">Services</a>
+        <a href="/articles">Articles</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </aside>
   </div>
-
-  <h2 class="section-heading">The firm</h2>
-  <div class="reading">
-    <p>
-      I practise with
-      <a href="https://www.etrlawfirm.com" target="_blank" rel="noopener noreferrer">ETR Law Firm</a>, headquartered in
-      Guangzhou. It is one of the largest law firms in South China: as of early 2026 the firm has 34 offices in China
-      and abroad and around 1,900 people, including 947 lawyers at its Guangzhou headquarters. It works across practice
-      areas and languages for clients at home and overseas.
-    </p>
-    <p>
-      My own desk is in Guangzhou. The firm also has offices in Shenzhen, Shanghai and Beijing, so a matter that reaches
-      beyond one city can usually stay with the same team.
-    </p>
-  </div>
-
-  <div class="reading">
-    <h2>What these notes are, and are not</h2>
-    <p>
-      These are general notes for readers, not legal advice, and reading them does not create a lawyer–client
-      relationship. Rules and practice change, and a detail that matters in one family's situation may be irrelevant in
-      another. If you are dealing with a real matter, please get advice that is specific to it.
-    </p>
-
-    <h2>Getting in touch</h2>
-    <p>
-      If something here is unclear, or you think I have got something wrong, I would rather hear about it. The
-      <a href="/contact">contact page</a> has my details.
-    </p>
-  </div>
-
-  <p class="back-link"><a href="/articles">Browse the articles →</a></p>
 
   <p class="personal-note">
     Away from the office, I have been playing football for twenty years. I also share my home with a cream-coloured

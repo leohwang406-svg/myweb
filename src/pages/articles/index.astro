@@ -1,78 +1,82 @@
 ---
 import SiteLayout from '~/layouts/SiteLayout.astro';
-import { getCollection } from 'astro:content';
 
 const columns = [
   {
     name: 'Family & Inheritance',
     slug: 'family-and-inheritance',
-    note: 'Cross-border marriage, divorce, inheritance of assets, and planning ahead.',
+    intro:
+      'Cross-border marriage and divorce, inheriting assets in China, and arranging things in advance. This is the main subject of the site and of my practice.',
+    questions: [
+      'Which documents will a Chinese registry ask for when a foreign national inherits property?',
+      'Can a divorce agreement signed abroad deal with a flat in Guangzhou?',
+      'What counts as proof of kinship when the family records are overseas?',
+    ],
   },
   {
     name: 'Dispute Resolution',
     slug: 'dispute-resolution',
-    note: 'Contract, tort and shareholder disputes in China, and what a case here actually involves.',
+    intro:
+      'Contract, tort and shareholder disputes in China — what a case here actually involves, from evidence to enforcement, rather than how it is described in a brochure.',
+    questions: [
+      'What has to happen before a contract or shareholder dispute reaches a Chinese court?',
+      'How is evidence made abroad admitted in a case here?',
+      'Can a foreign judgment or award be enforced against assets in China?',
+    ],
   },
   {
     name: 'Notes from Practice',
     slug: 'notes-from-practice',
-    note: 'Reading, writing and the slower observations that do not fit anywhere else.',
+    intro:
+      'Shorter observations on reading, writing and the work itself. The things that do not fit neatly into a legal answer but are worth writing down.',
+    questions: [
+      'Where a translation quietly changes the meaning of a document.',
+      'Why the order of steps matters more than the speed of them.',
+      'What I keep noticing while doing the work.',
+    ],
   },
 ];
-
-const posts = (await getCollection('post', ({ data }) => !data.draft)).sort(
-  (a, b) => (b.data.publishDate?.getTime() ?? 0) - (a.data.publishDate?.getTime() ?? 0)
-);
-
-const fmt = (d?: Date) =>
-  d
-    ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d)
-    : '';
-
-const byColumn = (name: string) => posts.filter((post) => post.data.category === name);
 ---
 
 <SiteLayout
   title="Articles"
-  description="Notes on cross-border family, inheritance and estate matters in China, grouped by subject."
+  description="Notes on cross-border family, inheritance, property and disputes in China, grouped into three clear columns."
 >
   <p class="page-kicker">Writing</p>
   <h1 class="page-title">Articles</h1>
-  <div class="reading">
+
+  <div class="reading" style="max-width: 46rem;">
     <p class="lede">
-      A small, slow-growing library. Notes are grouped by subject rather than by date, so you can start where your
-      question is.
+      A small, slow-growing library. Notes are grouped by three subjects rather than by date, so you can start where
+      your question is.
     </p>
   </div>
 
-  {
-    columns.map((col) => {
-      const items = byColumn(col.name);
-      return (
-        <section id={col.slug}>
-          <h2 class="section-heading">{col.name}</h2>
-          <p class="section-note">{col.note}</p>
-          <ul class="post-list">
-            {items.length === 0 ? (
-              <li class="post-item">
-                <p class="post-excerpt">Notes in this column are coming.</p>
-              </li>
-            ) : (
-              items.map((post) => (
-                <li class="post-item">
-                  <span class="post-meta">
-                    {post.data.publishDate ? fmt(post.data.publishDate) : 'Note'}
-                  </span>
-                  <a class="post-title" href={`/articles/${post.id}`}>
-                    {post.data.title}
-                  </a>
-                  {post.data.excerpt && <p class="post-excerpt">{post.data.excerpt}</p>}
-                </li>
-              ))
-            )}
+  <div class="card-grid three">
+    {
+      columns.map((col, i) => (
+        <section class="column-card" id={col.slug}>
+          <span class="card-num">COLUMN {String(i + 1).padStart(2, '0')}</span>
+          <h2>{col.name}</h2>
+          <p class="column-lede">{col.intro}</p>
+          <ul>
+            {col.questions.map((q) => (
+              <li>{q}</li>
+            ))}
           </ul>
+          <div class="column-status">No notes yet · the first ones are being written</div>
         </section>
-      );
-    })
-  }
+      ))
+    }
+  </div>
+
+  <div class="band">
+    <p>
+      The library is empty for now — the articles will appear under the column they belong to as they are written. If a
+      question above is already yours, there is no need to wait for a note: <a href="/contact">write to me</a> and I
+      will reply.
+    </p>
+  </div>
+
+  <p class="back-link"><a href="/services">See the services →</a> · <a href="/">← Back home</a></p>
 </SiteLayout>

@@ -84,6 +84,8 @@ fi
 step "1/4 本地构建检查（构建失败绝不推送）"
 # ------------------------------------------------------------
 info "正在运行 npm run build …"
+# Astro 把内容缓存放在 node_modules/.astro；清一次，避免删掉文章后本地仍生成旧路由
+rm -f node_modules/.astro/data-store.json
 BUILD_LOG=$(mktemp /tmp/myweb-build.XXXXXX.log)
 if ! npm run build > "$BUILD_LOG" 2>&1; then
   printf "\n${RED}构建输出（最后 40 行）：${NC}\n"

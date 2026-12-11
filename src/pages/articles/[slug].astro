@@ -17,7 +17,7 @@ const fmt = (d?: Date) =>
 ---
 
 <SiteLayout title={post.data.title} description={post.data.excerpt}>
-  <article>
+  <article class="narrow">
     <p class="post-meta">
       {post.data.category}
       {post.data.publishDate ? ` · ${fmt(post.data.publishDate)}` : ''}
@@ -31,5 +31,5 @@ const fmt = (d?: Date) =>
     </div>
   </article>
 
-  <p class="back-link"><a href="/articles">← All articles</a></p>
+  <div class="narrow"><p class="back-link"><a href="/articles">← All articles</a></p></div>
 </SiteLayout>

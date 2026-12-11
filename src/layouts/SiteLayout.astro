@@ -1,6 +1,7 @@
 ---
 import '~/assets/styles/site.css';
 import BrandMark from '~/components/BrandMark.astro';
+import { SITE } from 'astrowind:config';
 import { site } from '~/data/site-copy';
 
 interface Props {
@@ -44,6 +45,9 @@ const isPublicSite = !!canonicalUrl && !canonicalUrl.includes('example.com');
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="robots" content="index, follow" />
+    {SITE.googleSiteVerificationId && (
+      <meta name="google-site-verification" content={SITE.googleSiteVerificationId} />
+    )}
     {isPublicSite && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />

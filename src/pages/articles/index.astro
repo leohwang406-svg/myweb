@@ -1,55 +1,14 @@
 ---
 import SiteLayout from '~/layouts/SiteLayout.astro';
-
-const columns = [
-  {
-    name: 'Family & Inheritance',
-    slug: 'family-and-inheritance',
-    intro:
-      'Cross-border marriage and divorce, inheriting assets in China, and arranging things in advance. This is the main subject of the site and of my practice.',
-    questions: [
-      'Which documents will a Chinese registry ask for when a foreign national inherits property?',
-      'Can a divorce agreement signed abroad deal with a flat in Guangzhou?',
-      'What counts as proof of kinship when the family records are overseas?',
-    ],
-  },
-  {
-    name: 'Dispute Resolution',
-    slug: 'dispute-resolution',
-    intro:
-      'Contract, tort and shareholder disputes in China — what a case here actually involves, from evidence to enforcement, rather than how it is described in a brochure.',
-    questions: [
-      'What has to happen before a contract or shareholder dispute reaches a Chinese court?',
-      'How is evidence made abroad admitted in a case here?',
-      'Can a foreign judgment or award be enforced against assets in China?',
-    ],
-  },
-  {
-    name: 'Notes from Practice',
-    slug: 'notes-from-practice',
-    intro:
-      'Shorter observations on reading, writing and the work itself. The things that do not fit neatly into a legal answer but are worth writing down.',
-    questions: [
-      'Where a translation quietly changes the meaning of a document.',
-      'Why the order of steps matters more than the speed of them.',
-      'What I keep noticing while doing the work.',
-    ],
-  },
-];
+import { columns, articles } from '~/data/site-copy';
 ---
 
-<SiteLayout
-  title="Articles"
-  description="Notes on cross-border family, inheritance, property and disputes in China, grouped into three clear columns."
->
-  <p class="page-kicker">Writing</p>
-  <h1 class="page-title">Articles</h1>
+<SiteLayout title="Articles" description={articles.description}>
+  <p class="page-kicker">{articles.kicker}</p>
+  <h1 class="page-title">{articles.title}</h1>
 
   <div class="reading" style="max-width: 46rem;">
-    <p class="lede">
-      A small, slow-growing library. Notes are grouped by three subjects rather than by date, so you can start where
-      your question is.
-    </p>
+    <p class="lede">{articles.lede}</p>
   </div>
 
   <div class="card-grid three">
@@ -64,18 +23,14 @@ const columns = [
               <li>{q}</li>
             ))}
           </ul>
-          <div class="column-status">No notes yet · the first ones are being written</div>
+          <div class="column-status">{articles.status}</div>
         </section>
       ))
     }
   </div>
 
   <div class="band">
-    <p>
-      The library is empty for now — the articles will appear under the column they belong to as they are written. If a
-      question above is already yours, there is no need to wait for a note: <a href="/contact">write to me</a> and I
-      will reply.
-    </p>
+    <p><Fragment set:html={articles.band} /></p>
   </div>
 
   <p class="back-link"><a href="/services">See the services →</a> · <a href="/">← Back home</a></p>

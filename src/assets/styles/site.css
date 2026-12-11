@@ -807,12 +807,17 @@ html.dark .rt-moon {
   height: 100%;
   max-height: 21rem;
   object-fit: cover;
-  object-position: center 34%;
+  object-position: center;
+  filter: saturate(0.88) sepia(0.04);
 }
 
 html.dark .hero-figure img,
 html.dark .figure img {
   filter: saturate(0.45) sepia(0.08) brightness(0.82);
+}
+
+html.dark .hero-figure img {
+  filter: saturate(0.72) sepia(0.04) brightness(0.82);
 }
 
 .figure {

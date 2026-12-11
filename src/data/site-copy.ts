@@ -1,0 +1,162 @@
+/**
+ * ============================================================
+ *  网站文字 · SITE COPY
+ *  双击 Website.command → 选「2 修改网站文字」会自动打开本文件。
+ *
+ *  规则：只改双引号 " " 里面的英文文字。
+ *  不要动双引号本身、逗号、括号，也不要动 <a ...>...</a> 这种链接标签。
+ *  改完保存，再双击 Website.command → 选「4 立即发布」就上线了。
+ * ============================================================
+ */
+
+/* 站名、副标语、页脚、联系方式、办公信息（全站共用，改一处即可） */
+export const site = {
+  name: "Attorney Huang Tao",
+  tagline: "Plain notes on cross-border family and estate matters in China, for readers abroad.",
+  footerLine: "Chinese Lawyer in Guangzhou, Shenzhen, Shanghai and Beijing · © 2026. All Rights Reserved.",
+
+  email: "leohwang@etrlawfirm.com",
+  phone: "+86 156 0066 1857",
+  phoneHref: "tel:+8615600661857",
+  firm: "ETR Law Firm",
+  firmUrl: "https://www.etrlawfirm.com",
+  firmLabel: "www.etrlawfirm.com",
+  basedIn: "Guangzhou, China",
+  offices: "Guangzhou (headquarters) · Shenzhen · Shanghai · Beijing",
+  officesShort: "Guangzhou · Shenzhen · Shanghai · Beijing",
+  officesOther: "Shenzhen · Shanghai · Beijing",
+  address:
+    "10/F, 11/F & 29/F, Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town, Tianhe District, Guangzhou, Guangdong, China",
+  addressShort: "Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town",
+  floors: "10/F · 11/F · 29/F",
+};
+
+/* 文章三大栏目：名字、说明、典型问题、以及首页上的短说明 */
+export const columns = [
+  {
+    name: "Family & Inheritance",
+    slug: "family-and-inheritance",
+    note: "Cross-border marriage, divorce, inheritance of assets, and planning ahead.",
+    intro:
+      "Cross-border marriage and divorce, inheriting assets in China, and arranging things in advance. This is the main subject of the site and of my practice.",
+    questions: [
+      "Which documents will a Chinese registry ask for when a foreign national inherits property?",
+      "Can a divorce agreement signed abroad deal with a flat in Guangzhou?",
+      "What counts as proof of kinship when the family records are overseas?",
+    ],
+  },
+  {
+    name: "Dispute Resolution",
+    slug: "dispute-resolution",
+    note: "Contract, tort and shareholder disputes in China, and what a case here actually involves.",
+    intro:
+      "Contract, tort and shareholder disputes in China — what a case here actually involves, from evidence to enforcement, rather than how it is described in a brochure.",
+    questions: [
+      "What has to happen before a contract or shareholder dispute reaches a Chinese court?",
+      "How is evidence made abroad admitted in a case here?",
+      "Can a foreign judgment or award be enforced against assets in China?",
+    ],
+  },
+  {
+    name: "Notes from Practice",
+    slug: "notes-from-practice",
+    note: "Reading, writing and the slower observations that do not fit anywhere else.",
+    intro:
+      "Shorter observations on reading, writing and the work itself. The things that do not fit neatly into a legal answer but are worth writing down.",
+    questions: [
+      "Where a translation quietly changes the meaning of a document.",
+      "Why the order of steps matters more than the speed of them.",
+      "What I keep noticing while doing the work.",
+    ],
+  },
+];
+
+/* 首页 */
+export const home = {
+  kicker: "Introduction",
+  title: "A place to understand your issues in China.",
+  eyebrow: "Guangzhou · China",
+  lede: "I'm Huang Tao, a lawyer in Guangzhou. I help people abroad deal with family, property and inheritance matters in China — in plain language, one step at a time.",
+  body: "Most questions that reach me are practical ones: which documents are needed, in what order things happen, and how a Chinese asset fits into a divorce, an estate or a plan made overseas. This site is where I write down the answers I find myself giving more than once.",
+  photoAlt: "The Guangzhou skyline: Canton Tower, the East Tower and a bridge over the Pearl River",
+
+  readingLede:
+    "I'm a lawyer based in Guangzhou. I work on cross-border family and succession matters — marriages, divorces, inheritances, and the property and money that follow them.",
+  readingBody:
+    "This site is for people outside China who have a family, property or estate matter here, and need to understand what a step actually involves before they take it. Not the headlines, and not a brochure: the documents, the order of things, and the places where a translation quietly changes the meaning.",
+
+  areaNote: "The matters behind most of the questions I am asked.",
+  columnsNote: "Three recurring subjects. New notes go into whichever one they honestly belong to.",
+  notesEmpty:
+    'The library is being written. The first notes will appear here and in the <a href="/articles">articles section</a>, grouped by the three columns above rather than by date.',
+  band:
+    'If your question is about a specific matter rather than a general rule, the <a href="/services">services page</a> describes the situations I can actually help with — or just <a href="/contact">write to me</a>.',
+
+  areas: [
+    {
+      title: "Cross-border marriage and divorce",
+      note: "Marriage, divorce and separation agreements where one party, or the assets, sit outside China.",
+    },
+    {
+      title: "Inheritance of assets in China",
+      note: "Confirming heirship, gathering the documents, and dealing with estates that include Chinese property or accounts.",
+    },
+    {
+      title: "Selling property and repatriating funds",
+      note: "From title checks and sale documents to tax, foreign exchange and moving the proceeds abroad.",
+    },
+    {
+      title: "Estate planning and administration",
+      note: "Wills, arrangements made during lifetime, and the practical work of administering an estate.",
+    },
+  ],
+};
+
+/* About 页面 */
+export const about = {
+  kicker: "About",
+  title: "About me",
+  role: "Cross-border family and succession matters",
+  lede: "I'm a lawyer practising in Guangzhou with ETR Law Firm. Most of my work sits where a family matter crosses a border — a marriage, a divorce, an inheritance, a property in China, or money that needs to move out of it.",
+  body: "The people I write for are usually abroad when the question reaches them. They may have inherited a flat in Guangzhou, be going through a divorce that touches assets in two countries, or simply be trying to work out which documents the Chinese side will actually ask for. What they tend to need first is not an argument but a map: what happens, in what order, and which piece of paper matters.",
+  education: "LL.B., Peking University Law School",
+  educationNote:
+    "Peking University is ranked 13th in the world and 1st in mainland China in the QS World University Rankings 2027.",
+  admission: "PRC lawyer's practising certificate No. 14401202410733620",
+  firmText1:
+    'I practise with <a href="https://www.etrlawfirm.com" target="_blank" rel="noopener noreferrer">ETR Law Firm</a>, headquartered in Guangzhou. It is one of the largest law firms in South China: as of early 2026 the firm has 34 offices in China and abroad and around 1,900 people, including 947 lawyers at its Guangzhou headquarters. It works across practice areas and languages for clients at home and overseas.',
+  firmText2:
+    "My own desk is in Guangzhou, on the 10th, 11th and 29th floors of the Chow Tai Fook Finance Centre in Zhujiang New Town. The firm also has offices in Shenzhen, Shanghai and Beijing, so a matter that reaches beyond one city can usually stay with the same team.",
+  gettingInTouch:
+    'If something here is unclear, or you think I have got something wrong, I would rather hear about it. The <a href="/contact">contact page</a> has my details, and I read and reply to every message.',
+  personalNote:
+    "Away from the office, I have been playing football for twenty years. I also share my home with a cream-coloured long-haired dachshund called Sevenup.",
+};
+
+/* Contact 页面 */
+export const contact = {
+  kicker: "Contact",
+  title: "Get in touch",
+  lede: "If you have a family, property or estate matter in China, or a question about something you have read here, write to me.",
+  reply:
+    "I read every message, and I reply to every one of them. If a question needs more than a short answer, I will say so plainly and tell you what the next step would be.",
+  band:
+    'A short description is enough to start: where you live, where the assets or the other party are, and which documents you already have. <a href="mailto:leohwang@etrlawfirm.com">Send me an email →</a>',
+  whatToInclude: [
+    "Your nationality and where you live.",
+    "Where the assets or the other party are.",
+    "Which documents you already have.",
+  ],
+};
+
+/* Articles 列表页 */
+export const articles = {
+  kicker: "Writing",
+  title: "Articles",
+  lede: "A small, slow-growing library. Notes are grouped by three subjects rather than by date, so you can start where your question is.",
+  status: "No notes yet · the first ones are being written",
+  band:
+    'The library is empty for now — the articles will appear under the column they belong to as they are written. If a question above is already yours, there is no need to wait for a note: <a href="/contact">write to me</a> and I will reply.',
+  description:
+    "Notes on cross-border family, inheritance, property and disputes in China, grouped into three clear columns.",
+};

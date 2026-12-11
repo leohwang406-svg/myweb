@@ -1,6 +1,7 @@
 ---
 import '~/assets/styles/site.css';
 import BrandMark from '~/components/BrandMark.astro';
+import { site } from '~/data/site-copy';
 
 interface Props {
   title?: string;
@@ -9,8 +10,8 @@ interface Props {
 
 const { title = '', description = '' } = Astro.props;
 
-const siteName = 'Attorney Huang Tao';
-const tagline = 'Plain notes on cross-border family and estate matters in China, for readers abroad.';
+const siteName = site.name;
+const tagline = site.tagline;
 
 const nav = [
   { text: 'Home', href: '/' },
@@ -55,7 +56,7 @@ const pageDescription = description || tagline;
         <a class="brand" href="/">
           <BrandMark />
           <span class="brand-text">
-            <span class="brand-name">Attorney Huang Tao<span class="dot">.</span></span>
+            <span class="brand-name">{siteName}<span class="dot">.</span></span>
             <span class="brand-tagline">{tagline}</span>
           </span>
         </a>
@@ -89,9 +90,7 @@ const pageDescription = description || tagline;
             <a href="/contact">Contact</a></span
           >
         </div>
-        <div class="footer-bottom">
-          Chinese Lawyer in Guangzhou, Shenzhen, Shanghai and Beijing · © 2026. All Rights Reserved.
-        </div>
+        <div class="footer-bottom">{site.footerLine}</div>
       </div>
     </footer>
 

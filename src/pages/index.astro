@@ -1,80 +1,29 @@
 ---
 import SiteLayout from '~/layouts/SiteLayout.astro';
+import { site, columns, home } from '~/data/site-copy';
 
-const areas = [
-  {
-    title: 'Cross-border marriage and divorce',
-    note: 'Marriage, divorce and separation agreements where one party, or the assets, sit outside China.',
-  },
-  {
-    title: 'Inheritance of assets in China',
-    note: 'Confirming heirship, gathering the documents, and dealing with estates that include Chinese property or accounts.',
-  },
-  {
-    title: 'Selling property and repatriating funds',
-    note: 'From title checks and sale documents to tax, foreign exchange and moving the proceeds abroad.',
-  },
-  {
-    title: 'Estate planning and administration',
-    note: 'Wills, arrangements made during lifetime, and the practical work of administering an estate.',
-  },
-];
-
-const columns = [
-  {
-    name: 'Family & Inheritance',
-    slug: 'family-and-inheritance',
-    note: 'Cross-border marriage, divorce, inheritance of assets, and planning ahead.',
-  },
-  {
-    name: 'Dispute Resolution',
-    slug: 'dispute-resolution',
-    note: 'Contract, tort and shareholder disputes in China, and what a case here actually involves.',
-  },
-  {
-    name: 'Notes from Practice',
-    slug: 'notes-from-practice',
-    note: 'Reading, writing and the slower observations that do not fit anywhere else.',
-  },
-];
+const areas = home.areas;
 ---
 
 <SiteLayout
   title="Home"
   description="Huang Tao is a Guangzhou lawyer working on cross-border family, inheritance and estate matters for people abroad."
 >
-  <p class="page-kicker">Introduction</p>
-  <h1 class="page-title">A place to understand your issues in China.</h1>
+  <p class="page-kicker">{home.kicker}</p>
+  <h1 class="page-title">{home.title}</h1>
 
   <section class="hero">
     <div class="hero-copy">
-      <p class="hero-eyebrow">Guangzhou · China</p>
-      <p class="hero-lede">
-        I'm Huang Tao, a lawyer in Guangzhou. I help people abroad deal with family, property and inheritance matters
-        in China — in plain language, one step at a time.
-      </p>
-      <p class="hero-body">
-        Most questions that reach me are practical ones: which documents are needed, in what order things happen, and
-        how a Chinese asset fits into a divorce, an estate or a plan made overseas. This site is where I write down the
-        answers I find myself giving more than once.
-      </p>
+      <p class="hero-eyebrow">{home.eyebrow}</p>
+      <p class="hero-lede">{home.lede}</p>
+      <p class="hero-body">{home.body}</p>
       <p class="hero-actions">
         <a class="btn-primary" href="/services">See the services →</a>
         <a class="btn-quiet" href="/contact">Get in touch</a>
       </p>
     </div>
     <figure class="hero-figure">
-      <img
-        src="/ctf-finance-centre.jpg"
-        alt="Chow Tai Fook Finance Centre (East Tower), Zhujiang New Town, Guangzhou"
-        width="505"
-        height="900"
-      />
-      <figcaption>
-        Chow Tai Fook Finance Centre, where my office is.<br />
-        Photo: xiquinhosilva, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>,
-        via Wikimedia Commons (cropped to fit and toned).
-      </figcaption>
+      <img src="/guangzhou-skyline.jpg" alt={home.photoAlt} width="667" height="1000" />
     </figure>
   </section>
 
@@ -87,21 +36,14 @@ const columns = [
   <div class="page-grid">
     <div class="page-main">
       <div class="reading">
-        <p class="lede">
-          I'm a lawyer based in Guangzhou. I work on cross-border family and succession matters — marriages, divorces,
-          inheritances, and the property and money that follow them.
-        </p>
-        <p>
-          This site is for people outside China who have a family, property or estate matter here, and need to
-          understand what a step actually involves before they take it. Not the headlines, and not a brochure: the
-          documents, the order of things, and the places where a translation quietly changes the meaning.
-        </p>
+        <p class="lede">{home.readingLede}</p>
+        <p>{home.readingBody}</p>
       </div>
 
       <div class="ornament" aria-hidden="true">* * *</div>
 
       <h2 class="section-heading" id="what-i-work-on"><span class="section-num">01</span> What I work on</h2>
-      <p class="section-note">The matters behind most of the questions I am asked.</p>
+      <p class="section-note">{home.areaNote}</p>
       <div class="card-grid">
         {
           areas.map((area, i) => (
@@ -115,15 +57,11 @@ const columns = [
       </div>
 
       <div class="band">
-        <p>
-          If your question is about a specific matter rather than a general rule, the
-          <a href="/services">services page</a> describes the situations I can actually help with — or just
-          <a href="/contact">write to me</a>.
-        </p>
+        <p><Fragment set:html={home.band} /></p>
       </div>
 
       <h2 class="section-heading" id="the-columns"><span class="section-num">02</span> The columns</h2>
-      <p class="section-note">Three recurring subjects. New notes go into whichever one they honestly belong to.</p>
+      <p class="section-note">{home.columnsNote}</p>
       <div class="card-grid three">
         {
           columns.map((col, i) => (
@@ -139,10 +77,7 @@ const columns = [
 
       <h2 class="section-heading" id="notes"><span class="section-num">03</span> Notes</h2>
       <div class="reading">
-        <p>
-          The library is being written. The first notes will appear here and in the
-          <a href="/articles">articles section</a>, grouped by the three columns above rather than by date.
-        </p>
+        <p><Fragment set:html={home.notesEmpty} /></p>
       </div>
 
       <p class="back-link"><a href="/articles">All articles →</a> · <a href="/about">About me →</a></p>
@@ -152,25 +87,22 @@ const columns = [
       <div class="side-card">
         <h3>At a glance</h3>
         <span class="side-label">Based in</span>
-        <span class="side-value">Guangzhou, China</span>
+        <span class="side-value">{site.basedIn}</span>
         <span class="side-label">Firm</span>
         <span class="side-value">
-          ETR Law Firm ·
-          <a href="https://www.etrlawfirm.com" target="_blank" rel="noopener noreferrer">etrlawfirm.com</a>
+          {site.firm} ·
+          <a href={site.firmUrl} target="_blank" rel="noopener noreferrer">etrlawfirm.com</a>
         </span>
         <span class="side-label">Offices</span>
-        <span class="side-value">Guangzhou · Shenzhen · Shanghai · Beijing</span>
+        <span class="side-value">{site.officesShort}</span>
         <span class="side-label">Email</span>
-        <span class="side-value"><a href="mailto:leohwang@etrlawfirm.com">leohwang@etrlawfirm.com</a></span>
+        <span class="side-value"><a href={`mailto:${site.email}`}>{site.email}</a></span>
       </div>
 
       <div class="side-card tinted">
         <h3>Where I work</h3>
         <span class="side-label">Office</span>
-        <span class="side-value">
-          10/F, 11/F &amp; 29/F, Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town, Tianhe District,
-          Guangzhou
-        </span>
+        <span class="side-value">{site.address}</span>
       </div>
 
       <div class="side-card side-toc">

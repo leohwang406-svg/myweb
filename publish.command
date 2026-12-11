@@ -106,19 +106,23 @@ else
   MSG=${CUSTOM_MSG:-$DEFAULT_MSG}
   git commit -q -m "$MSG" || die "提交失败，已停止，没有推送。"
   ok "已提交：$MSG"
-  info "本次改动文件数：$(git show --stat --oneline HEAD | tail -1)"
+  info "本次提交概况：$(git show --stat --oneline HEAD | tail -1)"
 fi
 
 # ------------------------------------------------------------
 step "3/4 与 GitHub 同步"
 # ------------------------------------------------------------
-if ! git fetch -q origin "$BRANCH"; then
-  die "连不上 GitHub，请检查网络后再双击本文件。本地提交已保存，不会丢。"
+if ! git fetch -q origin "$BRANCH" 2>/tmp/myweb-fetch.err; then
+  cat /tmp/myweb-fetch.err
+  die "连不上 GitHub（网络或代理问题），请稍后重新双击本文件。本地提交已保存，不会丢。"
 fi
 if ! git pull --rebase -q origin "$BRANCH" 2>/tmp/myweb-pull.err; then
   cat /tmp/myweb-pull.err
-  git rebase --abort 2>/dev/null
-  die "远端有冲突需要人工处理，已安全停止（本地改动都还在）。把这段提示发给我即可。"
+  if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+    git rebase --abort 2>/dev/null
+    die "远端内容与本地改动有冲突，已安全停止（本地改动都还在）。把这段提示发给我即可。"
+  fi
+  die "同步时出错，已安全停止（本地提交都还在）。网络恢复后重新双击本文件即可。"
 fi
 ok "已与远端同步"
 

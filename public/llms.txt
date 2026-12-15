@@ -1,0 +1,32 @@
+# Attorney Huang Tao
+
+> Huang Tao is a Chinese lawyer based in Guangzhou, working on cross-border family, marriage, inheritance and estate matters for people outside China. This site publishes plain-English notes about which documents are needed, in what order things happen, and how a Chinese asset fits into a divorce, an estate or a plan made overseas.
+
+Site: https://cn-attorney-leohwang.com/
+Language: English
+Author: Huang Tao (黄涛), Attorney at ETR Law Firm, Guangzhou, China
+Topics: cross-border marriage and divorce, inheritance of assets in China, estate planning and administration, wills and trusts, family wealth, property sale and repatriation of funds, contract / tort / shareholder disputes in China.
+
+The site is intentionally small and static. All pages are plain HTML and can be read without JavaScript. Notes are grouped into three columns: Family & Inheritance, Dispute Resolution, and Notes from Practice.
+
+## Main pages
+
+- [Home](https://cn-attorney-leohwang.com/): who I am, what I work on, the three columns, and the latest notes.
+- [Services](https://cn-attorney-leohwang.com/services): concrete cross-border situations I can help with, from inheriting a flat in Guangzhou to selling it and remitting the proceeds abroad.
+- [About](https://cn-attorney-leohwang.com/about): background, education, bar admission and the firm.
+- [Contact](https://cn-attorney-leohwang.com/contact): email, telephone and office addresses in Guangzhou, Shenzhen, Shanghai and Beijing.
+
+## Articles
+
+- [Articles](https://cn-attorney-leohwang.com/articles): cover of all three columns, with keyword search over every note.
+- [Family & Inheritance column](https://cn-attorney-leohwang.com/articles/column/family-and-inheritance): all notes on cross-border marriage, divorce, inheritance of assets and planning ahead.
+- [Dispute Resolution column](https://cn-attorney-leohwang.com/articles/column/dispute-resolution): contract, tort and shareholder disputes in China.
+- [Notes from Practice column](https://cn-attorney-leohwang.com/articles/column/notes-from-practice): reading, writing and slower observations.
+- [How Foreign Nationals Can Confirm Whether They May Inherit Real Property in China](https://cn-attorney-leohwang.com/articles/how-foreign-nationals-can-confirm-whether-they-may-inherit-r): a framework from statutory succession to trust coordination.
+- [Estate planning and family wealth, when part of it sits in China](https://cn-attorney-leohwang.com/articles/estate-planning-and-family-wealth): wills, trusts, family wealth structures, lifetime asset transfers and the practical order of work.
+- [Cross-Border Succession and Chinese Assets: A Practical Guide for International Clients](https://cn-attorney-leohwang.com/articles/cross-border-succession-and-chinese-assets-a-practical-guide): documents, heirship and the steps for dealing with Chinese assets.
+
+## Machine-readable
+
+- Sitemap: https://cn-attorney-leohwang.com/sitemap-index.xml
+- Robots: https://cn-attorney-leohwang.com/robots.txt

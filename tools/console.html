@@ -46,7 +46,7 @@
 
   .tabs { display: flex; gap: 10px; margin: 24px 0 22px; flex-wrap: wrap; }
   .tab {
-    flex: 1 1 200px; text-align: center; padding: 15px 10px; font-size: 18px;
+    flex: 1 1 190px; text-align: center; padding: 15px 10px; font-size: 17px;
     background: var(--card); border: 1px solid var(--line); border-radius: 4px;
     color: var(--ink); cursor: pointer; font-family: inherit;
   }
@@ -71,7 +71,7 @@
     padding: 11px 13px; line-height: 1.6;
   }
   textarea.body { min-height: 320px; resize: vertical; }
-  textarea.copy { min-height: 92px; resize: vertical; }
+  textarea.copy { min-height: 84px; resize: vertical; }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
   .tip {
     background: var(--gold-soft); border-left: 3px solid var(--gold);
@@ -83,13 +83,34 @@
     background: var(--gold); color: #fff; border: 0; border-radius: 4px;
   }
   .btn:disabled { background: #b9ae95; cursor: default; }
+  .btn.danger { background: var(--bad); }
+  .btn.danger:disabled { background: #c9a49f; }
   .btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line); font-size: 17px; padding: 13px; }
-  .btn.ghost { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-size: 15px; padding: 11px; }
-  .group-title {
+  .btn.ghost { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-size: 15px; padding: 11px; margin-top: 12px; }
+
+  /* 改文字：分组折叠 */
+  .field-group { background: #fff; border: 1px solid var(--line); border-radius: 4px; margin: 16px 0; padding: 0 18px 10px; }
+  .field-group > summary {
+    cursor: pointer; list-style: none; padding: 14px 0;
     font-family: Georgia, "Songti SC", serif; font-size: 19px; color: var(--gold);
-    border-bottom: 1px solid var(--line); padding-bottom: 7px; margin: 32px 0 4px;
   }
-  .group-title:first-of-type { margin-top: 8px; }
+  .field-group > summary::-webkit-details-marker { display: none; }
+  .field-group > summary::before { content: '▸ '; font-family: -apple-system, sans-serif; font-size: 15px; }
+  .field-group[open] > summary::before { content: '▾ '; }
+  .field-group label { margin-top: 14px; }
+
+  /* 删除文章：列表 */
+  .post-row {
+    display: flex; gap: 13px; align-items: flex-start; cursor: pointer;
+    background: #fff; border: 1px solid var(--line); border-radius: 4px;
+    padding: 14px 16px; margin: 10px 0;
+  }
+  .post-row:hover { border-color: var(--gold); }
+  .post-row input { flex: none; width: 19px; height: 19px; margin-top: 5px; }
+  .post-info b { display: block; font-size: 17px; font-weight: 600; line-height: 1.45; }
+  .post-info small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; word-break: break-all; }
+  .empty { color: var(--muted); font-size: 15px; }
+
   .steps { display: flex; gap: 14px; flex-wrap: wrap; margin: 18px 0 0; }
   .step { flex: 1 1 180px; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 16px; font-size: 15px; }
   .step b { display: block; font-size: 17px; color: var(--gold); margin-bottom: 5px; }
@@ -106,9 +127,9 @@
   .result h3 { font-size: 21px; margin: 0 0 6px; font-weight: 600; }
   .result.ok h3 { color: var(--ok); }
   .result.bad h3 { color: var(--bad); }
-  .result p { margin: 0; font-size: 15px; }
-  details { margin-top: 12px; font-size: 14px; }
-  summary { cursor: pointer; color: var(--muted); }
+  .result p { margin: 0; font-size: 15px; white-space: pre-line; }
+  details.log { margin-top: 12px; font-size: 14px; }
+  details.log summary { cursor: pointer; color: var(--muted); }
   pre {
     white-space: pre-wrap; word-break: break-word; background: #fff;
     border: 1px solid var(--line); padding: 12px; max-height: 320px; overflow: auto;
@@ -135,8 +156,9 @@
 
   <div class="tabs">
     <button class="tab active" data-tab="article">① 写新文章</button>
-    <button class="tab" data-tab="copy">② 改网站文字</button>
-    <button class="tab" data-tab="help">③ 看效果 / 帮忙</button>
+    <button class="tab" data-tab="copy">② 改文字 / 标题</button>
+    <button class="tab" data-tab="delete">③ 删除文章</button>
+    <button class="tab" data-tab="help">④ 看效果 / 帮忙</button>
   </div>
 
   <div class="result" id="result"></div>
@@ -173,26 +195,44 @@
     </div>
   </div>
 
-  <!-- ② 改网站文字 -->
+  <!-- ② 改文字 / 标题 -->
   <div class="panel" id="panel-copy">
     <div class="card">
-      <h3>改网站上的文字</h3>
-      <p class="note">下面每个框对应网站上的一段英文。改完点最底下的按钮就上线；没改的框保持原样。</p>
+      <h3>改文字 / 标题</h3>
+      <p class="note">点开下面的分组，只改你想改的框，然后点最底下的按钮就上线。没改的保持原样；网站是英文站，请填英文。</p>
+      <div class="tip">
+        <b>① 网站名称与页面大标题</b>是网页上看得见的字；<b>② 搜索结果 / 浏览器标签标题</b>只影响 Google 结果和浏览器标签，网页上看不见。
+        带链接的段落、栏目名称没有开放修改，改坏了会让文章找不到栏目 —— 那些在对话里说一句，我帮你改。
+      </div>
       <div id="copyFields"><p class="note">正在读取现有文字…</p></div>
       <button class="btn" id="saveCopy">保存并上线 →</button>
+      <button class="btn ghost" id="reloadCopy">↻ 放弃未保存的修改，重新读取网站现有文字</button>
     </div>
   </div>
 
-  <!-- ③ 看效果 / 帮忙 -->
+  <!-- ③ 删除文章 -->
+  <div class="panel" id="panel-delete">
+    <div class="card">
+      <h3>删除文章</h3>
+      <p class="note">勾选要删的文章，再点红色按钮。会再问你一次确认。删掉的文章<b>会移到备份文件夹，不会真的销毁</b>，并立刻重新构建上线。</p>
+      <div id="postList"><p class="note">正在读取文章…</p></div>
+      <button class="btn danger" id="deletePosts">删除选中的文章</button>
+      <button class="btn ghost" id="reloadPosts">↻ 重新读取文章列表</button>
+      <div class="tip">删错了不用慌：文章都在项目里的 <b>_original-backup</b> 文件夹，或者直接在对话里说一句「帮我恢复」，我放回去。</div>
+    </div>
+  </div>
+
+  <!-- ④ 看效果 / 帮忙 -->
   <div class="panel" id="panel-help">
     <div class="big-note">
       <h3>最省事的办法</h3>
-      <p>不想自己填？直接在这个对话里把文章内容发给我，或者说一句「把首页标题改成…」「把电话换成…」，我改好、检查好并帮你上线，你什么都不用点。</p>
+      <p>不想自己填？直接在这个对话里把文章内容发给我，或者说一句「把首页标题改成…」「把电话换成…」「删掉某篇文章」，我改好、检查好并帮你上线，你什么都不用点。</p>
     </div>
 
     <div class="card">
       <h3>看效果</h3>
-      <p class="note">第一个是本机预览（改完立刻能看到），第二个是 GitHub 上的仓库。</p>
+      <p class="note">第一个是正式网站（上线后 1–2 分钟生效），第二个是本机预览（不联网也能看），第三个是 GitHub 仓库。</p>
+      <button class="btn secondary" onclick="window.open('https://cn-attorney-leohwang.com/','_blank')">打开正式网站</button>
       <button class="btn secondary" onclick="window.open('http://127.0.0.1:4321/','_blank')">打开本机预览</button>
       <button class="btn secondary" onclick="window.open('https://github.com/leohwang406-svg/myweb','_blank')">打开 GitHub 仓库</button>
       <button class="btn ghost" id="republish">重新发布一次（网络不稳时重试）</button>
@@ -202,8 +242,8 @@
       <h3>以后每次怎么用</h3>
       <div class="steps">
         <div class="step"><b>第 1 步</b>在桌面找到「我的网站」图标，双击它。浏览器会自动打开这个页面。</div>
-        <div class="step"><b>第 2 步</b>写文章选①，改文字选②，填好内容。</div>
-        <div class="step"><b>第 3 步</b>点一下大按钮，看到绿色「已完成」就成功了；约 1–2 分钟后线上更新。</div>
+        <div class="step"><b>第 2 步</b>写文章选①，改文字或标题选②，删文章选③。</div>
+        <div class="step"><b>第 3 步</b>点一下按钮，看到绿色「已完成」就成功了；约 1–2 分钟后线上更新。</div>
       </div>
       <div class="tip">看到红色提示不用慌：东西都还在本地，不会丢。把红字截个图发到对话里，或者直接点「重新发布一次」。</div>
     </div>
@@ -223,8 +263,10 @@ const result = $('#result');
 
 function showResult(kind, title, message, log) {
   result.className = 'result show ' + kind;
-  result.innerHTML = '<h3>' + title + '</h3><p>' + message + '</p>' +
-    (log ? '<details><summary>查看详细过程</summary><pre></pre></details>' : '');
+  result.innerHTML = '<h3></h3><p></p>' +
+    (log ? '<details class="log"><summary>查看详细过程</summary><pre></pre></details>' : '');
+  result.querySelector('h3').textContent = title;
+  result.querySelector('p').textContent = message;
   if (log) result.querySelector('pre').textContent = log;
   result.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -247,6 +289,7 @@ document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () 
   t.classList.add('active');
   $('#panel-' + t.dataset.tab).classList.add('active');
   if (t.dataset.tab === 'copy') loadCopy();
+  if (t.dataset.tab === 'delete') loadPosts();
 }));
 
 /* 草稿自动保存 */
@@ -271,12 +314,15 @@ async function submit(url, payload, btn, doneTitle, doneMsg) {
     const d = await r.json();
     if (d.ok) {
       showResult('ok', doneTitle, doneMsg(d), d.log || '');
-      if (url.includes('/article')) {
+      if (url.includes('/api/article')) {
         ['title','excerpt','body'].forEach((k) => ($('#' + k).value = ''));
         localStorage.removeItem(DRAFT);
       }
+      if (url.includes('/api/copy')) {
+        document.querySelectorAll('#copyFields [data-id]').forEach((el) => (el.dataset.orig = el.value));
+      }
     } else {
-      showResult('bad', '没有发布成功', (d.error || '发布过程被停止了，本地内容都还在，不会丢。把下面的红色提示发到对话里即可。'), d.log || '');
+      showResult('bad', '没有发布成功', (d.error || d.note || '发布过程被停止了，本地内容都还在，不会丢。把下面的红色提示发到对话里即可。'), d.log || '');
     }
   } catch (e) {
     showResult('bad', '连不上控制台', '请重新双击桌面上的「我的网站」图标；如果还不行，直接把这句话发到对话里。');
@@ -284,6 +330,7 @@ async function submit(url, payload, btn, doneTitle, doneMsg) {
   btn.disabled = false;
   btn.textContent = old;
   refreshStatus();
+  return true;
 }
 
 /* ① 写文章 */
@@ -297,35 +344,50 @@ $('#publishArticle').addEventListener('click', () => {
     (d) => '文章已上线，网址是 /articles/' + (d.filename || '').replace(/\.md$/, '') + '。Vercel 通常 1–2 分钟后生效。');
 });
 
-/* ② 改网站文字 */
+/* ② 改文字 / 标题 */
 let copyLoaded = false;
-async function loadCopy() {
-  if (copyLoaded) return;
+async function loadCopy(force) {
+  if (copyLoaded && !force) return;
   try {
     const d = await (await fetch('/api/copy')).json();
     const box = $('#copyFields');
     box.innerHTML = '';
-    let group = '';
-    d.fields.forEach((f) => {
-      if (f.group !== group) {
-        group = f.group;
-        const h = document.createElement('div');
-        h.className = 'group-title'; h.textContent = group;
-        box.appendChild(h);
-      }
-      const l = document.createElement('label');
-      l.textContent = f.label;
-      if (f.hint) { const s = document.createElement('span'); s.className = 'hint'; s.textContent = f.hint; l.appendChild(s); }
-      box.appendChild(l);
-      const el = document.createElement(f.multiline ? 'textarea' : 'input');
-      if (f.multiline) el.className = 'copy';
-      else el.type = 'text';
-      el.value = f.value; el.dataset.id = f.id; el.dataset.orig = f.value;
-      box.appendChild(el);
+    const groups = new Map();
+    (d.fields || []).forEach((f) => {
+      if (!groups.has(f.group)) groups.set(f.group, []);
+      groups.get(f.group).push(f);
+    });
+    let first = true;
+    groups.forEach((items, name) => {
+      const wrap = document.createElement('details');
+      wrap.className = 'field-group';
+      if (first) { wrap.open = true; first = false; }
+      const sum = document.createElement('summary');
+      sum.textContent = name;
+      wrap.appendChild(sum);
+      items.forEach((f) => {
+        const l = document.createElement('label');
+        l.textContent = f.label;
+        if (f.hint) {
+          const s = document.createElement('span'); s.className = 'hint'; s.textContent = f.hint;
+          l.appendChild(s);
+        }
+        wrap.appendChild(l);
+        const el = document.createElement(f.multiline ? 'textarea' : 'input');
+        if (f.multiline) el.className = 'copy';
+        else el.type = 'text';
+        el.value = f.value; el.dataset.id = f.id; el.dataset.orig = f.value;
+        wrap.appendChild(el);
+      });
+      box.appendChild(wrap);
     });
     copyLoaded = true;
   } catch { $('#copyFields').textContent = '读取失败，请重新双击桌面图标。'; }
 }
+$('#reloadCopy').addEventListener('click', () => {
+  loadCopy(true);
+  showResult('busy', '已重新读取', '现在显示的是网站上的现有文字，之前没保存的修改已放弃。');
+});
 $('#saveCopy').addEventListener('click', () => {
   const values = {};
   document.querySelectorAll('#copyFields [data-id]').forEach((el) => {
@@ -336,7 +398,57 @@ $('#saveCopy').addEventListener('click', () => {
     (d) => '共修改 ' + (d.changed || 0) + ' 处，已推送，Vercel 约 1–2 分钟后生效。');
 });
 
-/* ③ 重试 */
+/* ③ 删除文章 */
+let postsLoaded = false;
+async function loadPosts(force) {
+  if (postsLoaded && !force) return;
+  const box = $('#postList');
+  try {
+    const d = await (await fetch('/api/posts')).json();
+    box.innerHTML = '';
+    if (!d.posts || !d.posts.length) {
+      const p = document.createElement('p');
+      p.className = 'empty'; p.textContent = '目前没有文章。';
+      box.appendChild(p);
+    } else {
+      d.posts.forEach((p) => {
+        const row = document.createElement('label');
+        row.className = 'post-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.value = p.filename; cb.dataset.title = p.title;
+        const info = document.createElement('span');
+        info.className = 'post-info';
+        const b = document.createElement('b'); b.textContent = p.title;
+        const small = document.createElement('small');
+        small.textContent = p.category + (p.date ? ' · ' + p.date.slice(0, 10) : '') + ' · ' + p.url;
+        info.appendChild(b); info.appendChild(small);
+        row.appendChild(cb); row.appendChild(info);
+        box.appendChild(row);
+      });
+      const count = document.createElement('p');
+      count.className = 'empty'; count.textContent = '共 ' + d.posts.length + ' 篇。';
+      box.appendChild(count);
+    }
+    postsLoaded = true;
+  } catch { box.textContent = '读取失败，请重新双击桌面图标。'; }
+}
+$('#reloadPosts').addEventListener('click', () => loadPosts(true));
+$('#deletePosts').addEventListener('click', async () => {
+  const checked = Array.from(document.querySelectorAll('#postList input:checked'));
+  if (!checked.length) return showResult('busy', '还没有选中文章', '请在要删除的文章前面打勾，再点红色按钮。');
+  const titles = checked.map((c) => '· ' + c.dataset.title).join('\n');
+  const ok = window.confirm(
+    '确定要删除这 ' + checked.length + ' 篇文章吗？\n\n' + titles +
+    '\n\n文章会移到备份文件夹，不会真的销毁；但会从网站上消失，约 1–2 分钟后线上生效。'
+  );
+  if (!ok) return;
+  await submit('/api/delete', { filenames: checked.map((c) => c.value), confirm: true },
+    $('#deletePosts'), '✓ 文章已移除并上线',
+    (d) => '已移除 ' + (d.moved || 0) + ' 篇，备份在 ' + (d.backup || '项目备份文件夹') + '。Vercel 约 1–2 分钟后生效。');
+  loadPosts(true);
+});
+
+/* ④ 重试 */
 $('#republish').addEventListener('click', () => submit('/api/publish', {}, $('#republish'), '✓ 发布完成', () => '已与 GitHub 同步并推送。'));
 
 refreshStatus();

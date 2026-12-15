@@ -10,7 +10,7 @@ NODE="$(command -v node || true)"
 if [ -z "$NODE" ]; then echo "找不到 node，请先安装 Node.js"; exit 1; fi
 APP="$HOME/Desktop/我的网站.app"
 
-AS="$(mktemp /tmp/myweb-app.XXXXXX.applescript)"
+AS="$(mktemp /tmp/myweb-app.applescript.XXXXXX)"
 cat > "$AS" <<EOF
 on run
   with timeout of 86400 seconds

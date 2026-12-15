@@ -16,7 +16,7 @@ export const site = {
   footerLine: "Chinese Lawyer in Guangzhou, Shenzhen, Shanghai and Beijing · © 2026. All Rights Reserved.",
 
   email: "leohwang@etrlawfirm.com",
-  phone: "+86 156 0066 1857",
+  phone: "+86 156 0066 1857（微信 Wechat）",
   phoneHref: "tel:+8615600661857",
   firm: "ETR Law Firm",
   firmUrl: "https://www.etrlawfirm.com",

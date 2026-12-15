@@ -25,11 +25,11 @@
   --gold-lift: #8a6b32;
   --gold-glow: #c9a55f;
 
-  /* A dark ink block used for one strong accent card, and the type on it. */
-  --ink-block: #2c2924;
-  --on-ink: #f2ecdd;
-  --on-ink-soft: rgba(242, 236, 221, 0.74);
-  --ink-rule: rgba(242, 236, 221, 0.18);
+  /* A light warm-sand block used for the accent cards, with dark ink type. */
+  --ink-block: #e9e0cc;
+  --on-ink: #2c2924;
+  --on-ink-soft: rgba(44, 41, 36, 0.78);
+  --ink-rule: rgba(44, 41, 36, 0.16);
 
   --font-reading: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
   --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, 'Noto Sans', sans-serif;
@@ -61,10 +61,10 @@ html.dark {
   --sand-rule: rgba(231, 226, 214, 0.18);
   --gold-lift: #c9a765;
   --gold-glow: #e0c086;
-  --ink-block: #12110e;
-  --on-ink: #e7e2d6;
-  --on-ink-soft: rgba(231, 226, 214, 0.74);
-  --ink-rule: rgba(231, 226, 214, 0.18);
+  --ink-block: #302c23;
+  --on-ink: #ede6d8;
+  --on-ink-soft: rgba(237, 230, 216, 0.74);
+  --ink-rule: rgba(237, 230, 216, 0.18);
 }
 
 *,
@@ -1789,13 +1789,13 @@ html.js-anim [data-inview].is-in {
   transform: none;
 }
 
-/* One dark ink block in the side column: the strongest colour note on a page. */
+/* Light warm-sand accent cards: a clear colour note without a dark block. */
 .side-card.tinted {
   background: var(--ink-block);
-  border-color: var(--ink-block);
+  border-color: var(--sand-deep);
   border-left: 3px solid var(--gold-lift);
   color: var(--on-ink-soft);
-  box-shadow: 0 12px 28px rgba(44, 41, 36, 0.14);
+  box-shadow: 0 10px 26px rgba(44, 41, 36, 0.08);
 }
 
 .side-card.tinted h3 {
@@ -1803,7 +1803,7 @@ html.js-anim [data-inview].is-in {
 }
 
 .side-card.tinted .side-label {
-  color: var(--gold-glow);
+  color: var(--gold-lift);
 }
 
 .side-card.tinted .side-value {
@@ -1812,7 +1812,7 @@ html.js-anim [data-inview].is-in {
 
 .side-card.tinted a {
   color: var(--on-ink);
-  text-decoration-color: var(--gold-glow);
+  text-decoration-color: var(--gold-lift);
 }
 
 /* Gold rule sweeps across the top of a card on hover. */
@@ -1897,7 +1897,7 @@ html.js-anim [data-inview].is-in {
 }
 
 .strip-item:hover .strip-num {
-  color: var(--ink-block);
+  color: var(--charcoal);
 }
 
 @media (max-width: 1000px) {

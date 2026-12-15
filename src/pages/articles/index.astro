@@ -3,6 +3,8 @@ import SiteLayout from '~/layouts/SiteLayout.astro';
 import { getCollection } from 'astro:content';
 import { columns, articles } from '~/data/site-copy';
 
+const COVER_LIMIT = 7; // 封面每个栏目最多显示的文章数，其余点进栏目查看
+
 const posts = (await getCollection('post', ({ data }) => !data.draft)).sort(
   (a, b) => (b.data.publishDate?.getTime() ?? 0) - (a.data.publishDate?.getTime() ?? 0)
 );
@@ -13,6 +15,31 @@ const fmt = (d?: Date) =>
   d
     ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d)
     : '';
+
+// Client-side keyword index. The excerpt and body text are used for matching only —
+// they are never printed on the page, so the library stays short.
+const searchIndex = posts.map((p) => {
+  const body = typeof p.body === 'string' ? p.body : '';
+  const haystack = [
+    p.data.title,
+    p.data.seoTitle,
+    p.data.category,
+    p.data.excerpt,
+    (p.data.tags || []).join(' '),
+    body,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+  return {
+    title: p.data.title,
+    url: `/articles/${p.id}`,
+    category: (p.data.category || '').trim(),
+    date: fmt(p.data.publishDate),
+    text: haystack,
+  };
+});
 ---
 
 <SiteLayout title="Inheritance & Estate Planning Notes from Guangzhou" description={articles.description}>
@@ -23,10 +50,39 @@ const fmt = (d?: Date) =>
     <p class="lede">{articles.lede}</p>
   </div>
 
-  <div class="card-grid three">
+  <div class="article-search">
+    <label class="search-label" for="article-search-input">Find a note</label>
+    <div class="search-field">
+      <input
+        id="article-search-input"
+        class="search-input"
+        type="search"
+        placeholder="Try inheritance, trust, property, divorce…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" id="article-search-clear" class="search-clear">Clear</button>
+    </div>
+    <p class="search-hint">Search every note by keyword. Results appear as you type.</p>
+    <div id="search-results" class="search-results" hidden>
+      <p class="search-count" id="search-count"></p>
+      <ul class="post-list" id="search-list"></ul>
+      <p class="search-empty" id="search-empty" hidden>No notes match those words yet.</p>
+    </div>
+  </div>
+
+  <script
+    is:inline
+    type="application/json"
+    id="article-search-index"
+    set:html={JSON.stringify(searchIndex).replace(/</g, '\\u003c')}
+  ></script>
+
+  <div class="card-grid three" id="column-cover">
     {
       columns.map((col, i) => {
         const items = inColumn(col.name);
+        const shown = items.slice(0, COVER_LIMIT);
         return (
           <section class="column-card" id={col.slug}>
             <span class="card-num">COLUMN {String(i + 1).padStart(2, '0')}</span>
@@ -37,13 +93,12 @@ const fmt = (d?: Date) =>
                 <li>{q}</li>
               ))}
             </ul>
-            {items.length > 0 && (
+            {shown.length > 0 && (
               <ul class="post-list">
-                {items.map((p) => (
+                {shown.map((p) => (
                   <li class="post-item">
                     <span class="post-meta">{p.data.publishDate ? fmt(p.data.publishDate) : 'Note'}</span>
                     <a class="post-title" href={`/articles/${p.id}`}>{p.data.title}</a>
-                    {p.data.excerpt && <p class="post-excerpt">{p.data.excerpt}</p>}
                   </li>
                 ))}
               </ul>
@@ -53,6 +108,11 @@ const fmt = (d?: Date) =>
                 ? `${items.length} ${items.length === 1 ? 'note' : 'notes'} in this column`
                 : articles.status}
             </div>
+            <a class="column-link" href={`/articles/column/${col.slug}`}>
+              {items.length > COVER_LIMIT
+                ? `Open this column · ${items.length - COVER_LIMIT} more ${items.length - COVER_LIMIT === 1 ? 'note' : 'notes'} →`
+                : 'Open this column →'}
+            </a>
           </section>
         );
       })
@@ -61,14 +121,13 @@ const fmt = (d?: Date) =>
 
   {
     other.length > 0 && (
-      <section class="narrow">
+      <section class="narrow" id="other-notes">
         <h2 class="section-heading">Other notes</h2>
         <ul class="post-list">
           {other.map((p) => (
             <li class="post-item">
               <span class="post-meta">{p.data.publishDate ? fmt(p.data.publishDate) : 'Note'}</span>
               <a class="post-title" href={`/articles/${p.id}`}>{p.data.title}</a>
-              {p.data.excerpt && <p class="post-excerpt">{p.data.excerpt}</p>}
             </li>
           ))}
         </ul>
@@ -81,4 +140,76 @@ const fmt = (d?: Date) =>
   </div>
 
   <p class="back-link"><a href="/services">See the services →</a> · <a href="/">← Back home</a></p>
+
+  <script is:inline>
+    (function () {
+      var data = [];
+      try {
+        data = JSON.parse(document.getElementById('article-search-index').textContent || '[]');
+      } catch (e) {
+        return;
+      }
+      var input = document.getElementById('article-search-input');
+      var clearBtn = document.getElementById('article-search-clear');
+      var panel = document.getElementById('search-results');
+      var list = document.getElementById('search-list');
+      var count = document.getElementById('search-count');
+      var empty = document.getElementById('search-empty');
+      var cover = document.getElementById('column-cover');
+      var other = document.getElementById('other-notes');
+      if (!input || !panel) return;
+
+      function render(raw) {
+        var q = (raw || '').trim();
+        var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+        if (!terms.length) {
+          panel.hidden = true;
+          if (cover) cover.hidden = false;
+          if (other) other.hidden = false;
+          return;
+        }
+        var hits = data.filter(function (d) {
+          return terms.every(function (t) {
+            return d.text.indexOf(t) !== -1;
+          });
+        });
+        panel.hidden = false;
+        if (cover) cover.hidden = true;
+        if (other) other.hidden = true;
+        count.textContent = hits.length + (hits.length === 1 ? ' note' : ' notes') + ' matching “' + q + '”';
+        list.textContent = '';
+        hits.forEach(function (h) {
+          var li = document.createElement('li');
+          li.className = 'post-item';
+          var meta = document.createElement('span');
+          meta.className = 'post-meta';
+          meta.textContent = [h.category, h.date].filter(Boolean).join(' · ');
+          var a = document.createElement('a');
+          a.className = 'post-title';
+          a.href = h.url;
+          a.textContent = h.title;
+          li.appendChild(meta);
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        empty.hidden = hits.length > 0;
+      }
+
+      input.addEventListener('input', function () {
+        render(input.value);
+      });
+      clearBtn?.addEventListener('click', function () {
+        input.value = '';
+        render('');
+        input.focus();
+      });
+      try {
+        var initial = new URLSearchParams(location.search).get('q') || '';
+        if (initial) {
+          input.value = initial;
+          render(initial);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </SiteLayout>

@@ -64,10 +64,6 @@ const fmt = (d?: Date) =>
         }
       </div>
 
-      <div class="band">
-        <p><Fragment set:html={home.band} /></p>
-      </div>
-
       <h2 class="section-heading" id="the-columns"><span class="section-num">02</span> The columns</h2>
       <p class="section-note">{home.columnsNote}</p>
       <div class="card-grid three">
@@ -77,7 +73,7 @@ const fmt = (d?: Date) =>
               <span class="card-num">{String(i + 1).padStart(2, '0')}</span>
               <h3>{col.name}</h3>
               <p>{col.note}</p>
-              <a class="card-link" href={`/articles#${col.slug}`}>Go to this column →</a>
+              <a class="card-link" href={`/articles/column/${col.slug}`}>Go to this column →</a>
             </div>
           ))
         }
@@ -94,7 +90,6 @@ const fmt = (d?: Date) =>
                   {p.data.publishDate ? ` · ${fmt(p.data.publishDate)}` : ''}
                 </span>
                 <a class="post-title" href={`/articles/${p.id}`}>{p.data.title}</a>
-                {p.data.excerpt && <p class="post-excerpt">{p.data.excerpt}</p>}
               </li>
             ))}
           </ul>

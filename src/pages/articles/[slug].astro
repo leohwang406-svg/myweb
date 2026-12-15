@@ -34,11 +34,9 @@ const fmt = (d?: Date) =>
       {post.data.category}
       {post.data.publishDate ? ` · ${fmt(post.data.publishDate)}` : ''}
     </p>
-    <h1 class="page-title">{post.data.title}</h1>
+    <h1 class="article-title">{post.data.title}</h1>
 
     <div class="reading">
-      {post.data.excerpt && <p class="lede">{post.data.excerpt}</p>}
-      <hr />
       <Content />
     </div>
   </article>

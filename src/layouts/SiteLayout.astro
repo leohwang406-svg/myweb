@@ -2,7 +2,7 @@
 import '~/assets/styles/site.css';
 import BrandMark from '~/components/BrandMark.astro';
 import { SITE } from 'astrowind:config';
-import { site } from '~/data/site-copy';
+import { site, columns } from '~/data/site-copy';
 
 interface Props {
   title?: string;
@@ -58,9 +58,10 @@ const topics = [
 const navTitles: Record<string, string> = {
   services: 'Services',
   articles: 'Articles',
+  column: 'Columns',
   about: 'About',
   contact: 'Contact',
-  'estate-planning-and-family-wealth': 'Estate Planning & Family Wealth',
+  ...Object.fromEntries(columns.map((c) => [c.slug, c.name])),
 };
 const segments = Astro.url.pathname.split('/').filter(Boolean);
 const crumbs = segments.map((seg, i) => ({
@@ -212,7 +213,7 @@ const jsonLd = isPublicSite
           </span>
           <span
             ><a href="/services">Services</a> · <a href="/articles">Articles</a> ·
-            <a href="/articles#family-and-inheritance">Family &amp; Inheritance</a> · <a href="/about">About</a> ·
+            <a href="/articles/column/family-and-inheritance">Family &amp; Inheritance</a> · <a href="/about">About</a> ·
             <a href="/contact">Contact</a></span
           >
         </div>

@@ -51,8 +51,6 @@ const FIELDS = [
   // ── 首页正文 ──
   { id: 'home.lede', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'lede', label: '首页自我介绍（第一段）', hint: '', multiline: true },
   { id: 'home.body', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'body', label: '首页第二段', hint: '', multiline: true },
-  { id: 'home.readingLede', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'readingLede', label: '首页「What I work on」前的引导句', hint: '', multiline: true },
-  { id: 'home.readingBody', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'readingBody', label: '首页引导段第二段', hint: '', multiline: true },
   { id: 'home.areaNote', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'areaNote', label: '「What I work on」小字说明', hint: '', multiline: false },
   { id: 'home.columnsNote', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'columnsNote', label: '「The columns」小字说明', hint: '', multiline: false },
   { id: 'home.photoAlt', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'photoAlt', label: '人像照片的替代文字', hint: '给视障读者与搜索引擎看的说明，不显示在页面上', multiline: false },

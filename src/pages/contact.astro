@@ -10,15 +10,6 @@ import { site, contact } from '~/data/site-copy';
   <p class="page-kicker">{contact.kicker}</p>
   <h1 class="page-title">{contact.title}</h1>
 
-  <figure class="contact-figure">
-    <img
-      src="/guangzhou-skyline.jpg"
-      alt="The Guangzhou skyline: Canton Tower, the East Tower and a bridge over the Pearl River"
-      width="667"
-      height="1000"
-    />
-  </figure>
-
   <div class="page-grid">
     <div class="page-main">
       <div class="reading">
@@ -58,6 +49,15 @@ import { site, contact } from '~/data/site-copy';
     </div>
 
     <aside class="page-side">
+      <figure class="contact-figure">
+        <img
+          src="/guangzhou-skyline.jpg"
+          alt="The Guangzhou skyline: Canton Tower, the East Tower and a bridge over the Pearl River"
+          width="667"
+          height="1000"
+        />
+      </figure>
+
       <div class="side-card tinted">
         <h3>What to include</h3>
         {contact.whatToInclude.map((line) => <span class="side-value">{line}</span>)}

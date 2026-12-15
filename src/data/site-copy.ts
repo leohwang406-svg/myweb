@@ -80,11 +80,6 @@ export const home = {
   body: "Most questions that reach me are practical ones: which documents are needed, in what order things happen, and how a Chinese asset fits into a divorce, an estate or a plan made overseas. This site is where I write down the answers I find myself giving more than once.",
   photoAlt: "Huang Tao, a lawyer in Guangzhou, in a dark suit and blue tie",
 
-  readingLede:
-    "I'm a lawyer based in Guangzhou. I work on cross-border family and succession matters — marriages, divorces, inheritances, and the property and money that follow them.",
-  readingBody:
-    "This site is for people outside China who have a family, property or estate matter here, and need to understand what a step actually involves before they take it. Not the headlines, and not a brochure: the documents, the order of things, and the places where a translation quietly changes the meaning.",
-
   areaNote: "The matters behind most of the questions I am asked.",
   columnsNote: "Three recurring subjects. New notes go into whichever one they honestly belong to.",
   notesEmpty:

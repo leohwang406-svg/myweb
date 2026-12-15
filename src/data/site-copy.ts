@@ -115,6 +115,7 @@ export const about = {
   educationNote:
     "Peking University is ranked 13th in the world and 1st in mainland China in the QS World University Rankings 2027.",
   admission: "PRC lawyer's practising certificate No. 14401202410733620",
+  languages: "English, Mandarin, Cantonese",
   firmText1:
     'I practise with <a href="https://www.etrlawfirm.com" target="_blank" rel="noopener noreferrer">ETR Law Firm</a>, headquartered in Guangzhou. It is one of the largest law firms in South China: as of early 2026 the firm has 34 offices in China and abroad and around 1,900 people, including 947 lawyers at its Guangzhou headquarters. It works across practice areas and languages for clients at home and overseas.',
   firmText2:

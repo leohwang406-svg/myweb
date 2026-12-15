@@ -63,6 +63,7 @@ const FIELDS = [
   { id: 'about.education', kind: 'copy', group: '④ 关于我', section: 'about', key: 'education', label: '学历', hint: '', multiline: false },
   { id: 'about.educationNote', kind: 'copy', group: '④ 关于我', section: 'about', key: 'educationNote', label: '学历排名说明', hint: '', multiline: true },
   { id: 'about.admission', kind: 'copy', group: '④ 关于我', section: 'about', key: 'admission', label: '执业证号说明', hint: '', multiline: false },
+  { id: 'about.languages', kind: 'copy', group: '④ 关于我', section: 'about', key: 'languages', label: '语言（At a glance 里）', hint: '例如 English, Mandarin, Cantonese', multiline: false },
   { id: 'about.firmText2', kind: 'copy', group: '④ 关于我', section: 'about', key: 'firmText2', label: '办公室说明段落', hint: '', multiline: true },
   { id: 'about.personalNote', kind: 'copy', group: '④ 关于我', section: 'about', key: 'personalNote', label: '页尾个人附记', hint: '足球与 Sevenup 那一小段', multiline: true },
 

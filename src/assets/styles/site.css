@@ -23,6 +23,13 @@
   --on-sand-soft: rgba(44, 41, 36, 0.72);
   --sand-rule: rgba(44, 41, 36, 0.16);
   --gold-lift: #8a6b32;
+  --gold-glow: #c9a55f;
+
+  /* A dark ink block used for one strong accent card, and the type on it. */
+  --ink-block: #2c2924;
+  --on-ink: #f2ecdd;
+  --on-ink-soft: rgba(242, 236, 221, 0.74);
+  --ink-rule: rgba(242, 236, 221, 0.18);
 
   --font-reading: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
   --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, 'Noto Sans', sans-serif;
@@ -53,6 +60,11 @@ html.dark {
   --on-sand-soft: rgba(231, 226, 214, 0.7);
   --sand-rule: rgba(231, 226, 214, 0.18);
   --gold-lift: #c9a765;
+  --gold-glow: #e0c086;
+  --ink-block: #12110e;
+  --on-ink: #e7e2d6;
+  --on-ink-soft: rgba(231, 226, 214, 0.74);
+  --ink-rule: rgba(231, 226, 214, 0.18);
 }
 
 *,
@@ -1525,10 +1537,417 @@ figcaption a {
   }
 }
 
+/* ==========================================================================
+   Editorial emphasis & motion layer
+   Typography contrast, one dark ink block, and quiet movement. Everything is
+   progressive enhancement: without JS, or with reduced motion, the page is
+   identical to the still design.
+   ========================================================================== */
+
+/* Fine gold hairline across the very top, with a slow travelling sheen. */
+.site-header {
+  position: relative;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-lift), var(--gold-glow) 22%, var(--gold-lift) 45%, var(--gold-lift));
+  background-size: 220% 100%;
+  animation: cna-sheen 16s linear infinite;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@keyframes cna-sheen {
+  from {
+    background-position: 220% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* A 2px reading-progress line, driven by a tiny scroll listener. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 2px;
+  background: var(--gold-glow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: transform 90ms linear;
+}
+
+/* Live Guangzhou time in the header. */
+.local-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-lift);
+  white-space: nowrap;
+}
+
+.site-header .local-clock {
+  margin-left: auto;
+}
+
+.clock-dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gold-lift);
+  animation: cna-breathe 3.4s ease-in-out infinite;
+}
+
+.clock-time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+@keyframes cna-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Typography: a stronger display line, a growing gold rule, a gold square
+   before the kicker. Sizes stay within the existing hierarchy. */
+.page-title {
+  font-size: 2.35rem;
+  letter-spacing: -0.022em;
+}
+
+.page-title::after {
+  width: 4.6rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-lift), var(--gold-wash));
+  transform-origin: 0 50%;
+  animation: cna-rule-grow 950ms cubic-bezier(0.22, 0.7, 0.2, 1) 240ms both;
+}
+
+@keyframes cna-rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.page-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.65rem;
+  vertical-align: 0.12em;
+  background: var(--gold-lift);
+  animation: cna-square-in 700ms cubic-bezier(0.22, 0.7, 0.2, 1) 80ms both;
+}
+
+@keyframes cna-square-in {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(45deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.section-heading::before {
+  height: 2px;
+  width: 2.1rem;
+  transform-origin: 0 50%;
+}
+
+/* Word-by-word reveal for the two display lines. Spans are added at runtime,
+   so the underlying text is unchanged for search engines and the console. */
+.w {
+  display: inline-block;
+}
+
+html.js-anim .page-title .w,
+html.js-anim .article-title .w {
+  animation: cna-word 780ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: var(--wd, 0ms);
+}
+
+html.js-anim .hero-lede .w,
+html.js-anim .page-kicker .w {
+  animation: cna-word-soft 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: var(--wd, 0ms);
+}
+
+@keyframes cna-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.38em);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes cna-word-soft {
+  from {
+    opacity: 0;
+    transform: translateY(0.24em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Staggered entrance of the first screen. */
+html.js-anim .hero-eyebrow,
+html.js-anim .hero-body,
+html.js-anim .hero-actions,
+html.js-anim .hero-portrait,
+html.js-anim .hero-strip {
+  animation: cna-fade-up 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+html.js-anim .hero-eyebrow {
+  animation-delay: 260ms;
+}
+html.js-anim .hero-body {
+  animation-delay: 420ms;
+}
+html.js-anim .hero-actions {
+  animation-delay: 540ms;
+}
+html.js-anim .hero-strip {
+  animation-delay: 700ms;
+}
+
+html.js-anim .hero-portrait {
+  animation: cna-photo-reveal 1100ms cubic-bezier(0.22, 0.7, 0.2, 1) 120ms both;
+}
+
+@keyframes cna-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The photograph is uncovered top-to-bottom; no filter, no colour change. */
+@keyframes cna-photo-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Scroll-triggered entrances. The attribute is added by JS, then removed once
+   the element has settled, so hover transforms keep working. */
+html.js-anim [data-inview] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition-delay: var(--id, 0ms);
+}
+
+html.js-anim [data-inview].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* One dark ink block in the side column: the strongest colour note on a page. */
+.side-card.tinted {
+  background: var(--ink-block);
+  border-color: var(--ink-block);
+  border-left: 3px solid var(--gold-lift);
+  color: var(--on-ink-soft);
+  box-shadow: 0 12px 28px rgba(44, 41, 36, 0.14);
+}
+
+.side-card.tinted h3 {
+  color: var(--on-ink);
+}
+
+.side-card.tinted .side-label {
+  color: var(--gold-glow);
+}
+
+.side-card.tinted .side-value {
+  color: var(--on-ink-soft);
+}
+
+.side-card.tinted a {
+  color: var(--on-ink);
+  text-decoration-color: var(--gold-glow);
+}
+
+/* Gold rule sweeps across the top of a card on hover. */
+.card {
+  position: relative;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold-glow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 420ms cubic-bezier(0.22, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.card:hover::after {
+  transform: scaleX(1);
+}
+
+.card-link,
+.column-link,
+.post-title,
+.column-name,
+.back-link a,
+.side-toc a,
+.site-nav a {
+  transition:
+    color 220ms ease,
+    transform 220ms ease,
+    border-bottom-color 220ms ease;
+}
+
+.card-link:hover,
+.column-link:hover,
+.post-title:hover,
+.column-name:hover,
+.back-link a:hover {
+  transform: translateX(3px);
+}
+
+/* Underline draws itself on the navigation instead of simply appearing. */
+.site-header .site-nav a {
+  position: relative;
+  border-bottom: 0;
+}
+
+.site-header .site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.05rem;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 280ms cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.site-header .site-nav a:hover::after,
+.site-header .site-nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+/* A soft gold wash appears under the cursor on the three-part strip. */
+.strip-item {
+  transition: background 280ms ease;
+}
+
+.strip-item:hover {
+  background: var(--gold-wash);
+}
+
+.strip-num {
+  transition: color 280ms ease;
+}
+
+.strip-item:hover .strip-num {
+  color: var(--ink-block);
+}
+
+@media (max-width: 1000px) {
+  .page-title {
+    font-size: 2.05rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .local-clock {
+    display: none;
+  }
+
+  .page-title {
+    font-size: 1.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header::before,
+  .clock-dot,
+  .page-title::after,
+  .page-kicker::before,
+  html.js-anim .w,
+  html.js-anim .hero-eyebrow,
+  html.js-anim .hero-body,
+  html.js-anim .hero-actions,
+  html.js-anim .hero-portrait,
+  html.js-anim .hero-strip,
+  html.js-anim [data-inview] {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .card::after,
+  .site-nav a::after {
+    transition: none;
+  }
+}
+
 @media print {
   .site-nav,
   .reading-tools,
-  .site-footer {
+  .site-footer,
+  .scroll-progress,
+  .local-clock {
     display: none;
   }
 

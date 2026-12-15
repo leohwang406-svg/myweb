@@ -173,10 +173,18 @@ const jsonLd = isPublicSite
           var s = parseFloat(localStorage.getItem('cna-font-scale'));
           if (!isNaN(s)) d.style.setProperty('--reading-scale', String(Math.min(1.35, Math.max(0.85, s))));
         } catch (e) {}
+        // Mark the page early so entrance animations never flash unstyled content.
+        // Hiding only applies to elements the motion script creates/attributes.
+        try {
+          var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!calm && 'IntersectionObserver' in window) d.classList.add('js-anim');
+        } catch (e) {}
       })();
     </script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/">
@@ -195,6 +203,11 @@ const jsonLd = isPublicSite
             ))
           }
         </nav>
+        <span class="local-clock" title="Current local time in Guangzhou, China">
+          <span class="clock-dot" aria-hidden="true"></span>
+          <span>Guangzhou</span>
+          <span class="clock-time" id="local-clock" aria-label="Local time">--:--</span>
+        </span>
       </div>
     </header>
 
@@ -284,6 +297,103 @@ const jsonLd = isPublicSite
         writeStore(KEY_THEME, dark ? 'dark' : 'light');
         syncThemeLabel();
       });
+
+      // --- Quiet movement & live details ------------------------------------
+      const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Live local time in Guangzhou. Static fallback is "--:--".
+      const clock = document.getElementById('local-clock');
+      const fmtTime = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+        timeZone: 'Asia/Shanghai',
+      });
+      const tick = () => {
+        if (clock) clock.textContent = fmtTime.format(new Date());
+      };
+      tick();
+      window.setInterval(tick, 30000);
+
+      // Reading-progress line.
+      const bar = document.querySelector('.scroll-progress');
+      let pending = 0;
+      const progress = () => {
+        if (!bar) return;
+        const span = root.scrollHeight - window.innerHeight;
+        const p = span > 0 ? Math.min(1, Math.max(0, window.scrollY / span)) : 0;
+        (bar as HTMLElement).style.transform = `scaleX(${p})`;
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (pending) return;
+          pending = window.requestAnimationFrame(() => {
+            pending = 0;
+            progress();
+          });
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', progress);
+      progress();
+
+      if (!calm && root.classList.contains('js-anim')) {
+      // Word-by-word reveal. Only text nodes are wrapped, so links and inline
+      // elements inside a heading keep working and the copy stays indexable.
+      const wrapWords = (el: Element) => {
+        const frag = document.createDocumentFragment();
+        let n = 0;
+        Array.from(el.childNodes).forEach((node) => {
+          if (node.nodeType !== Node.TEXT_NODE) {
+            frag.appendChild(node.cloneNode(true));
+            return;
+          }
+          (node.textContent || '').split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+              return;
+            }
+            const s = document.createElement('span');
+            s.className = 'w';
+            s.style.setProperty('--wd', `${Math.min(n * 42, 900)}ms`);
+            s.textContent = part;
+            frag.appendChild(s);
+            n += 1;
+          });
+        });
+        el.replaceChildren(frag);
+      };
+      document.querySelectorAll('.page-title, .article-title, .hero-lede').forEach(wrapWords);
+
+      // Scroll-triggered entrances, with a short stagger among siblings.
+      const sel =
+        '.card, .column-card, .scenario, .post-item, .side-card, .band, .portrait-frame, .contact-figure, .section-heading, .reading h2';
+      const items = Array.from(document.querySelectorAll(sel));
+      items.forEach((el) => {
+        const siblings = Array.from(el.parentElement?.children || []).filter((c) => c.matches(sel));
+        const i = Math.max(0, siblings.indexOf(el));
+        (el as HTMLElement).style.setProperty('--id', `${Math.min(i * 70, 350)}ms`);
+        el.setAttribute('data-inview', '');
+      });
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.classList.add('is-in');
+            io.unobserve(el);
+            window.setTimeout(() => {
+              el.removeAttribute('data-inview');
+              el.classList.remove('is-in');
+            }, 1000);
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+      );
+      items.forEach((el) => io.observe(el));
+      }
     </script>
   </body>
 </html>

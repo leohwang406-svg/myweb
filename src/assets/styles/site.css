@@ -479,11 +479,11 @@ main > .wrap {
   margin-bottom: 0.45rem;
 }
 
-/* Article titles share the quiet, book-like type of the column names. */
+/* Article titles share the quiet, book-like type and size of the column names. */
 .post-title {
   display: block;
   font-family: var(--font-reading);
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 400;
   line-height: 1.35;
   color: var(--ink);
@@ -497,7 +497,7 @@ main > .wrap {
 .article-title {
   margin: 0 0 1.6rem;
   font-family: var(--font-reading);
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 400;
   line-height: 1.35;
 }
@@ -1107,7 +1107,7 @@ figcaption a {
 .column-card h2 {
   margin: 0.6rem 0 0.55rem;
   font-family: var(--font-reading);
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 400;
   line-height: 1.35;
 }

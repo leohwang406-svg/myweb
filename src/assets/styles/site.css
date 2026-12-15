@@ -326,15 +326,15 @@ main > .wrap {
 }
 
 .reading h2 {
-  margin: 2.4em 0 0.7em;
-  font-size: 1.4em;
+  margin: 2em 0 0.7em;
+  font-size: 1.16em;
   font-weight: 400;
   letter-spacing: -0.01em;
 }
 
 .reading h3 {
-  margin: 2em 0 0.6em;
-  font-size: 1.13em;
+  margin: 1.8em 0 0.6em;
+  font-size: 1.06em;
   font-weight: 400;
 }
 
@@ -483,7 +483,7 @@ main > .wrap {
 .post-title {
   display: block;
   font-family: var(--font-reading);
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   font-weight: 400;
   line-height: 1.35;
   color: var(--ink);
@@ -497,7 +497,7 @@ main > .wrap {
 .article-title {
   margin: 0 0 1.6rem;
   font-family: var(--font-reading);
-  font-size: 1.15rem;
+  font-size: 1.5rem;
   font-weight: 400;
   line-height: 1.35;
 }
@@ -505,7 +505,7 @@ main > .wrap {
 .article-title::after {
   content: '';
   display: block;
-  width: 1.5rem;
+  width: 2rem;
   height: 1px;
   margin-top: 1.05rem;
   background: var(--gold);
@@ -1107,7 +1107,7 @@ figcaption a {
 .column-card h2 {
   margin: 0.6rem 0 0.55rem;
   font-family: var(--font-reading);
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   font-weight: 400;
   line-height: 1.35;
 }

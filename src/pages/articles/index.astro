@@ -85,7 +85,7 @@ const searchIndex = posts.map((p) => {
         const shown = items.slice(0, COVER_LIMIT);
         return (
           <section class="column-card" id={col.slug}>
-            <span class="card-num">COLUMN {String(i + 1).padStart(2, '0')}</span>
+            <span class="card-num">COLUMN {String(i + 1)}</span>
             <h2>{col.name}</h2>
             <p class="column-lede">{col.intro}</p>
             <ul>

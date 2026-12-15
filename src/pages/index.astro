@@ -37,38 +37,20 @@ const fmt = (d?: Date) =>
   </section>
 
   <div class="hero-strip">
-    <div class="strip-item">
-      <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 20.2 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z" />
-      </svg>
-      <span class="strip-num">01</span><span>Cross-border marriage &amp; divorce</span>
-    </div>
-    <div class="strip-item">
-      <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-5 4v-4H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z" />
-      </svg>
-      <span class="strip-num">02</span><span>Inheritance &amp; estate administration</span>
-    </div>
-    <div class="strip-item">
-      <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="3.4" r="1" />
-        <path d="M12 4.4v15.2M7.5 20h9M4 7h16M12 4.5 4 7m8-2.5L20 7" />
-        <path d="M4 7 1.8 12.1a2.5 2.5 0 0 0 4.4 0L4 7Z" />
-        <path d="M20 7l-2.2 5.1a2.5 2.5 0 0 0 4.4 0L20 7Z" />
-      </svg>
-      <span class="strip-num">03</span><span>Property sale &amp; repatriation of funds</span>
-    </div>
+    <div class="strip-item"><span class="strip-num">1</span><span>Cross-border marriage &amp; divorce</span></div>
+    <div class="strip-item"><span class="strip-num">2</span><span>Inheritance &amp; estate administration</span></div>
+    <div class="strip-item"><span class="strip-num">3</span><span>Property sale &amp; repatriation of funds</span></div>
   </div>
 
   <div class="page-grid">
     <div class="page-main">
-      <h2 class="section-heading" id="what-i-work-on"><span class="section-num">01</span> What I work on</h2>
+      <h2 class="section-heading" id="what-i-work-on"><span class="section-num">1</span> What I work on</h2>
       <p class="section-note">{home.areaNote}</p>
       <div class="card-grid">
         {
           areas.map((area, i) => (
             <div class="card">
-              <span class="card-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="card-num">{String(i + 1)}</span>
               <h3>{area.title}</h3>
               <p>{area.note}</p>
             </div>
@@ -76,13 +58,13 @@ const fmt = (d?: Date) =>
         }
       </div>
 
-      <h2 class="section-heading" id="the-columns"><span class="section-num">02</span> The columns</h2>
+      <h2 class="section-heading" id="the-columns"><span class="section-num">2</span> The columns</h2>
       <p class="section-note">{home.columnsNote}</p>
       <div class="card-grid three">
         {
           columns.map((col, i) => (
             <div class="card">
-              <span class="card-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="card-num">{String(i + 1)}</span>
               <h3>{col.name}</h3>
               <p>{col.note}</p>
               <a class="card-link" href={`/articles/column/${col.slug}`}>Go to this column →</a>
@@ -91,7 +73,7 @@ const fmt = (d?: Date) =>
         }
       </div>
 
-      <h2 class="section-heading" id="notes"><span class="section-num">03</span> Notes</h2>
+      <h2 class="section-heading" id="notes"><span class="section-num">3</span> Notes</h2>
       {
         posts.length > 0 ? (
           <ul class="post-list">

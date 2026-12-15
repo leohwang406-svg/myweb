@@ -143,13 +143,13 @@ const groups = [
         groups.map((group, i) => (
           <section class="service-group" id={group.id}>
             <h2 class="section-heading">
-              <span class="section-num">{String(i + 1).padStart(2, '0')}</span> {group.title}
+              <span class="section-num">{String(i + 1)}</span> {group.title}
             </h2>
             <p class="section-note">{group.note}</p>
             <ul class="scenario-list">
               {group.items.map((item, j) => (
                 <li class="scenario">
-                  <span class="scenario-num">{String(i + 1).padStart(2, '0')}.{String(j + 1).padStart(2, '0')}</span>
+                  <span class="scenario-num">{String(i + 1)}.{String(j + 1)}</span>
                   <div>
                     <h3>{item.title}</h3>
                     <p>{item.body}</p>

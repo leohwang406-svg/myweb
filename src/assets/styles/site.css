@@ -8,6 +8,18 @@
   --gold: #96783f;
   --gold-wash: rgba(150, 120, 63, 0.11);
 
+  /* Deep slate blue: the structural colour of the site, used for header,
+     strips and nested cards. Mist matches the studio backdrop of the portrait. */
+  --navy: #34495f;
+  --navy-deep: #25374a;
+  --navy-ink: #293b4e;
+  --navy-wash: rgba(52, 73, 95, 0.07);
+  --mist: #e3e7eb;
+  --on-navy: #f3efe5;
+  --on-navy-soft: rgba(243, 239, 229, 0.72);
+  --navy-rule: rgba(243, 239, 229, 0.2);
+  --gold-lift: #d9b46c;
+
   --font-reading: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
   --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, 'Noto Sans', sans-serif;
 
@@ -25,6 +37,15 @@ html.dark {
   --rule: rgba(231, 226, 214, 0.17);
   --gold: #c9a765;
   --gold-wash: rgba(201, 167, 101, 0.13);
+  --navy: #2a3a4c;
+  --navy-deep: #1e2b38;
+  --navy-ink: #e7e2d6;
+  --navy-wash: rgba(180, 198, 218, 0.09);
+  --mist: #262b31;
+  --on-navy: #e7e2d6;
+  --on-navy-soft: rgba(231, 226, 214, 0.7);
+  --navy-rule: rgba(231, 226, 214, 0.18);
+  --gold-lift: #c9a765;
 }
 
 *,
@@ -63,7 +84,46 @@ body {
 }
 
 .site-header {
-  border-bottom: 1px solid var(--rule);
+  background: var(--navy);
+  border-bottom: 1px solid var(--navy-deep);
+}
+
+/* On the slate header the mark reads in warm gold, the H in paper. */
+.site-header .brand {
+  color: var(--on-navy);
+}
+
+.site-header .brand-mark .mark-frame,
+.site-header .brand-mark .mark-frame-fine,
+.site-header .brand-mark .mark-rule {
+  stroke: var(--gold-lift);
+}
+
+.site-header .brand-mark .mark-dot,
+.site-header .brand-mark .mark-accent {
+  fill: var(--gold-lift);
+}
+
+.site-header .brand-mark .mark-letters {
+  fill: var(--on-navy);
+}
+
+.site-header .brand-name .dot {
+  color: var(--gold-lift);
+}
+
+.site-header .brand-tagline {
+  color: var(--on-navy-soft);
+}
+
+.site-header .site-nav a {
+  color: var(--on-navy-soft);
+}
+
+.site-header .site-nav a:hover,
+.site-header .site-nav a[aria-current='page'] {
+  color: var(--gold-lift);
+  border-bottom-color: var(--gold-lift);
 }
 
 .site-header .wrap {
@@ -175,6 +235,7 @@ main > .wrap {
 
 .page-title {
   margin: 0 0 1.6rem;
+  color: var(--navy-ink);
   font-size: 2.05rem;
   font-weight: 400;
   line-height: 1.25;
@@ -192,6 +253,7 @@ main > .wrap {
 
 .section-heading {
   margin: 2.6rem 0 0.35rem;
+  color: var(--navy-ink);
   font-size: 1.35rem;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -215,18 +277,82 @@ main > .wrap {
 
 .profile {
   display: flex;
-  gap: 1.6rem;
-  align-items: flex-start;
-  margin: 0 0 2.4rem;
+  gap: 2rem;
+  align-items: center;
+  margin: 0 0 2.6rem;
+}
+
+/* Nested slate frame: a larger portrait, offset against a dark block. */
+.portrait-frame {
+  position: relative;
+  flex: none;
+  padding: 0.6rem 0.6rem 0 0;
+  background: var(--navy);
+}
+
+.portrait-frame::after {
+  content: '';
+  position: absolute;
+  top: -0.45rem;
+  left: -0.45rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-top: 2px solid var(--gold);
+  border-left: 2px solid var(--gold);
 }
 
 .portrait {
-  width: 8.5rem;
-  height: 8.5rem;
+  display: block;
+  width: 13.5rem;
+  height: 17.2rem;
   object-fit: cover;
-  object-position: center 20%;
-  border: 1px solid var(--rule);
-  filter: grayscale(18%);
+  object-position: center 8%;
+  border: 0;
+  filter: saturate(0.92);
+}
+
+html.dark .portrait {
+  filter: saturate(0.75) brightness(0.82);
+}
+
+/* Wide Guangzhou banner on the contact page. */
+.contact-banner {
+  position: relative;
+  margin: 0 0 2.6rem;
+  height: 17rem;
+  overflow: hidden;
+  background: var(--navy);
+  border: 1px solid var(--navy-deep);
+}
+
+.contact-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: saturate(0.78) sepia(0.06) contrast(1.05);
+}
+
+.contact-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(37, 55, 74, 0.5), transparent 58%);
+  pointer-events: none;
+}
+
+.contact-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-top: 2px solid var(--gold-lift);
+  border-left: 2px solid var(--gold-lift);
+  pointer-events: none;
 }
 
 .profile-text {
@@ -735,33 +861,38 @@ html.dark .rt-moon {
   vertical-align: 0.16em;
 }
 
-/* Hero: tinted paper block + building photograph */
+/* Hero: mist-blue block, studio portrait and a nested slate card */
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 15rem;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   align-items: stretch;
-  padding: 2.5rem 2.6rem;
-  background: var(--paper-sunken);
+  min-height: 30rem;
+  background: var(--mist);
   border: 1px solid var(--rule);
+  overflow: hidden;
 }
 
 .hero::before {
   content: '';
   position: absolute;
-  top: -1px;
-  left: -1px;
+  top: 0;
+  left: 0;
+  z-index: 4;
   width: 3.4rem;
   height: 3.4rem;
   border-top: 2px solid var(--gold);
   border-left: 2px solid var(--gold);
+  pointer-events: none;
 }
 
 .hero-copy {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding: 3.2rem 3rem;
 }
 
 .hero-eyebrow {
@@ -774,16 +905,21 @@ html.dark .rt-moon {
 }
 
 .hero-lede {
-  margin: 0 0 1rem;
+  margin: 0 0 1.15rem;
   font-family: var(--font-reading);
-  font-size: 1.48rem;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
+  font-size: 1.92rem;
+  line-height: 1.38;
+  letter-spacing: -0.018em;
+  color: var(--navy-ink);
+}
+
+.hero-lede::first-line {
+  color: var(--navy-deep);
 }
 
 .hero-body {
   margin: 0;
-  max-width: 34rem;
+  max-width: 30rem;
   font-family: var(--font-ui);
   font-size: 0.9rem;
   line-height: 1.8;
@@ -805,28 +941,121 @@ html.dark .rt-moon {
 }
 
 .hero-actions .btn-primary {
-  color: var(--ink);
-  border-bottom: 1px solid var(--gold);
+  padding: 0.72rem 1.35rem;
+  background: var(--navy);
+  color: var(--on-navy);
+  border: 0;
+  border-radius: 2px;
+  letter-spacing: 0.02em;
+  transition: background 180ms ease, color 180ms ease;
 }
 
 .hero-actions .btn-primary:hover {
-  color: var(--gold);
+  background: var(--navy-deep);
+  color: var(--gold-lift);
 }
 
 .hero-actions .btn-quiet {
-  color: var(--ink-faint);
-  border-bottom: 1px solid var(--rule);
+  color: var(--navy-ink);
+  border-bottom: 1px solid var(--gold);
 }
 
 .hero-actions .btn-quiet:hover {
   color: var(--gold);
 }
 
-.hero-figure {
-  margin: 0;
+.hero-visual {
+  position: relative;
+  min-height: 30rem;
 }
 
-.hero-figure img,
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 6%;
+  filter: saturate(0.94) contrast(1.01);
+}
+
+/* Soft edges so the studio backdrop melts into the mist-blue block. */
+.hero-visual::before,
+.hero-visual::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-visual::before {
+  inset: 0 auto 0 0;
+  width: 26%;
+  background: linear-gradient(to right, var(--mist), transparent);
+}
+
+.hero-visual::after {
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to bottom, transparent, var(--mist));
+}
+
+.hero-vertical {
+  position: absolute;
+  top: 1.7rem;
+  right: 1.35rem;
+  z-index: 3;
+  writing-mode: vertical-rl;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+/* Nested slate card, the visual anchor of the hero. */
+.hero-card {
+  position: absolute;
+  right: 1.8rem;
+  bottom: 1.8rem;
+  z-index: 3;
+  width: min(19.5rem, 76%);
+  padding: 1.45rem 1.6rem 1.5rem;
+  background: var(--navy);
+  border-left: 2px solid var(--gold-lift);
+  box-shadow: 0 14px 34px rgba(20, 32, 44, 0.22);
+  color: var(--on-navy);
+  font-family: var(--font-ui);
+}
+
+.hero-card-label {
+  display: block;
+  font-size: 0.67rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-lift);
+}
+
+.hero-card p {
+  margin: 0.75rem 0 1.05rem;
+  font-family: var(--font-reading);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+
+.hero-card a {
+  color: var(--on-navy);
+  font-size: 0.8rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-lift);
+  padding-bottom: 0.2rem;
+}
+
+.hero-card a:hover {
+  color: var(--gold-lift);
+}
+
 .figure img {
   display: block;
   width: 100%;
@@ -834,21 +1063,12 @@ html.dark .rt-moon {
   filter: saturate(0.6) sepia(0.11);
 }
 
-.hero-figure img {
-  height: 100%;
-  max-height: 21rem;
-  object-fit: cover;
-  object-position: center;
-  filter: saturate(0.88) sepia(0.04);
+html.dark .hero-portrait {
+  filter: saturate(0.72) brightness(0.66);
 }
 
-html.dark .hero-figure img,
-html.dark .figure img {
-  filter: saturate(0.45) sepia(0.08) brightness(0.82);
-}
-
-html.dark .hero-figure img {
-  filter: saturate(0.72) sepia(0.04) brightness(0.82);
+html.dark .hero-lede::first-line {
+  color: var(--gold-lift);
 }
 
 .figure {
@@ -874,7 +1094,8 @@ figcaption a {
 .hero-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--rule);
+  background: var(--navy);
+  border: 1px solid var(--navy-deep);
   border-top: 0;
   margin-bottom: 3.4rem;
 }
@@ -883,12 +1104,12 @@ figcaption a {
   display: flex;
   gap: 0.8rem;
   align-items: baseline;
-  padding: 1.05rem 1.3rem;
-  border-right: 1px solid var(--rule);
+  padding: 1.15rem 1.3rem;
+  border-right: 1px solid var(--navy-rule);
   font-family: var(--font-ui);
   font-size: 0.8rem;
   line-height: 1.55;
-  color: var(--ink-soft);
+  color: var(--on-navy-soft);
 }
 
 .strip-item:last-child {
@@ -899,7 +1120,7 @@ figcaption a {
   flex: none;
   font-size: 0.7rem;
   letter-spacing: 0.12em;
-  color: var(--gold);
+  color: var(--gold-lift);
 }
 
 /* Side column cards */
@@ -911,7 +1132,27 @@ figcaption a {
 }
 
 .side-card.tinted {
-  background: var(--gold-wash);
+  background: var(--navy);
+  border-color: var(--navy-deep);
+  border-left: 2px solid var(--gold-lift);
+  color: var(--on-navy-soft);
+}
+
+.side-card.tinted h3 {
+  color: var(--on-navy);
+}
+
+.side-card.tinted .side-label {
+  color: var(--gold-lift);
+}
+
+.side-card.tinted .side-value {
+  color: var(--on-navy-soft);
+}
+
+.side-card.tinted a {
+  color: var(--on-navy);
+  text-decoration-color: var(--gold-lift);
 }
 
 .side-card h3 {
@@ -981,10 +1222,17 @@ figcaption a {
   border-top: 2px solid var(--gold);
   padding: 1.35rem 1.5rem 1.5rem;
   background: var(--paper);
+  transition: background 180ms ease, border-top-color 180ms ease, transform 180ms ease;
 }
 
 .card.tinted {
   background: var(--gold-wash);
+}
+
+.card:hover {
+  background: var(--navy-wash);
+  border-top-color: var(--navy);
+  transform: translateY(-2px);
 }
 
 .card-num {
@@ -1294,8 +1542,18 @@ figcaption a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero {
-    grid-template-columns: minmax(0, 1fr) 12rem;
+  .hero-copy {
+    padding: 2.6rem 2.2rem;
+  }
+
+  .hero-lede {
+    font-size: 1.62rem;
+  }
+
+  .hero-card {
+    right: 1.1rem;
+    bottom: 1.1rem;
+    width: min(17rem, 82%);
   }
 }
 
@@ -1306,12 +1564,37 @@ figcaption a {
 
   .hero {
     grid-template-columns: 1fr;
-    padding: 1.8rem 1.5rem;
-    gap: 1.8rem;
+    min-height: 0;
   }
 
-  .hero-figure img {
-    max-height: 15rem;
+  .hero-copy {
+    padding: 2.4rem 1.8rem 2rem;
+  }
+
+  .hero-lede {
+    font-size: 1.55rem;
+  }
+
+  .hero-visual {
+    display: flex;
+    align-items: flex-end;
+    min-height: 23rem;
+    padding: 1.2rem;
+  }
+
+  .hero-portrait {
+    object-position: center 4%;
+  }
+
+  .hero-vertical {
+    display: none;
+  }
+
+  .hero-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
   }
 
   .hero-strip {
@@ -1320,7 +1603,7 @@ figcaption a {
 
   .strip-item {
     border-right: 0;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--navy-rule);
   }
 
   .strip-item:last-child {
@@ -1338,6 +1621,21 @@ figcaption a {
 
   .band {
     padding: 1.4rem 1.5rem;
+  }
+
+  .profile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+
+  .portrait {
+    width: 11.5rem;
+    height: 14.5rem;
+  }
+
+  .contact-banner {
+    height: 12rem;
   }
 }
 

@@ -78,7 +78,7 @@ export const home = {
   eyebrow: "Guangzhou · China",
   lede: "I'm Huang Tao, a lawyer in Guangzhou. I help people abroad deal with family, property and inheritance matters in China — in plain language, one step at a time.",
   body: "Most questions that reach me are practical ones: which documents are needed, in what order things happen, and how a Chinese asset fits into a divorce, an estate or a plan made overseas. This site is where I write down the answers I find myself giving more than once.",
-  photoAlt: "The Guangzhou skyline: Canton Tower, the East Tower and a bridge over the Pearl River",
+  photoAlt: "Huang Tao, a lawyer in Guangzhou, in a dark suit and blue tie",
 
   readingLede:
     "I'm a lawyer based in Guangzhou. I work on cross-border family and succession matters — marriages, divorces, inheritances, and the property and money that follow them.",

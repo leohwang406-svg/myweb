@@ -55,7 +55,7 @@ const FIELDS = [
   { id: 'home.readingBody', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'readingBody', label: '首页引导段第二段', hint: '', multiline: true },
   { id: 'home.areaNote', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'areaNote', label: '「What I work on」小字说明', hint: '', multiline: false },
   { id: 'home.columnsNote', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'columnsNote', label: '「The columns」小字说明', hint: '', multiline: false },
-  { id: 'home.photoAlt', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'photoAlt', label: '首页照片的替代文字', hint: '给视障读者与搜索引擎看的说明，不显示在页面上', multiline: false },
+  { id: 'home.photoAlt', kind: 'copy', group: '③ 首页文字', section: 'home', key: 'photoAlt', label: '人像照片的替代文字', hint: '给视障读者与搜索引擎看的说明，不显示在页面上', multiline: false },
 
   // ── 关于我 ──
   { id: 'about.kicker', kind: 'copy', group: '④ 关于我', section: 'about', key: 'kicker', label: 'About 页小标签', hint: '', multiline: false },

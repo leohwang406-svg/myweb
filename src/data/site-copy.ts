@@ -24,7 +24,7 @@ export const site = {
   basedIn: "Guangzhou, China",
   offices: "34 offices in China and abroad",
   officesShort: "Guangzhou · Shenzhen · Shanghai · Beijing",
-  officesOther: "Shenzhen · Shanghai · Beijing and 30 elsewhere",
+  officesOther: "Shenzhen · Shanghai · Beijing and 30 other cities",
   address:
     "10/F, 11/F & 29/F, Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town, Tianhe District, Guangzhou, Guangdong, China",
   addressShort: "Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town",

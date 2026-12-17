@@ -13,7 +13,7 @@
 export const site = {
   name: "Attorney Huang Tao",
   tagline: "Plain notes on cross-border family and estate matters in China, for readers abroad.",
-  footerLine: "Chinese Lawyer in Guangzhou, Shenzhen, Shanghai and Beijing · © 2026. All Rights Reserved.",
+  footerLine: "Chinese Lawyer in Guangzhou· © 2026. All Rights Reserved.",
 
   email: "leohwang@etrlawfirm.com",
   phone: "+86 156 0066 1857（微信 Wechat）",
@@ -24,7 +24,7 @@ export const site = {
   basedIn: "Guangzhou, China",
   offices: "34 offices in China and abroad",
   officesShort: "Guangzhou · Shenzhen · Shanghai · Beijing",
-  officesOther: "Shenzhen · Shanghai · Beijing",
+  officesOther: "Shenzhen · Shanghai · Beijing and 30 elsewhere",
   address:
     "10/F, 11/F & 29/F, Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town, Tianhe District, Guangzhou, Guangdong, China",
   addressShort: "Chow Tai Fook Finance Centre, 6 Zhujiang East Road, Zhujiang New Town",

@@ -22,7 +22,7 @@ export const site = {
   firmUrl: "https://www.etrlawfirm.com",
   firmLabel: "www.etrlawfirm.com",
   basedIn: "Guangzhou, China",
-  offices: "Guangzhou (headquarters) · Shenzhen · Shanghai · Beijing",
+  offices: "34 offices in China and abroad",
   officesShort: "Guangzhou · Shenzhen · Shanghai · Beijing",
   officesOther: "Shenzhen · Shanghai · Beijing",
   address:
@@ -152,4 +152,66 @@ export const articles = {
     'Notes appear under the column they belong to as they are written. If a question above is already yours, there is no need to wait for a note: <a href="/contact">write to me</a> and I will reply.',
   description:
     "Notes on cross-border inheritance, estate planning and family wealth in China, grouped into three clear columns, written by a Guangzhou lawyer.",
+};
+
+/* --------------------------------------------------------------------------
+   Firm office network — the single source for the schematic office map on the
+   About page. Coordinates are abstract positions inside a 260 x 160 SVG:
+   an editorial dot diagram, not a geographic map or boundary data.
+   major: true  -> a larger, softly pulsing dot (named office with a card)
+   major: false -> a small quiet dot (an established local office)
+   -------------------------------------------------------------------------- */
+export type OfficePoint = {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  major?: boolean;
+};
+
+export const officeNetwork: {
+  hq: OfficePoint;
+  china: OfficePoint[];
+  overseas: OfficePoint[];
+  links: string[];
+} = {
+  hq: { id: 'guangzhou', name: 'Guangzhou (headquarters)', x: 118, y: 96, major: true },
+  china: [
+    { id: 'beijing', name: 'Beijing', x: 152, y: 40, major: true },
+    { id: 'shanghai', name: 'Shanghai', x: 170, y: 64, major: true },
+    { id: 'shenzhen', name: 'Shenzhen', x: 126, y: 102, major: true },
+    { id: 'wuhan', name: 'Wuhan', x: 140, y: 72, major: true },
+    { id: 'chongqing', name: 'Chongqing', x: 104, y: 78, major: true },
+    { id: 'hainan', name: 'Hainan (Qionghai)', x: 114, y: 124, major: true },
+    { id: 'xian', name: "Xi'an", x: 124, y: 56, major: true },
+    { id: 'urumqi', name: 'Urumqi, Xinjiang', x: 58, y: 32, major: true },
+    { id: 'ganzhou', name: 'Ganzhou', x: 140, y: 90, major: true },
+    { id: 'nyingchi', name: 'Nyingchi, Xizang', x: 66, y: 82, major: true },
+    { id: 'zhuhai', name: 'Zhuhai', x: 120, y: 108 },
+    { id: 'zhongshan', name: 'Zhongshan', x: 112, y: 106 },
+    { id: 'dongguan', name: 'Dongguan', x: 132, y: 96 },
+    { id: 'foshan', name: 'Foshan', x: 108, y: 98 },
+    { id: 'jiangmen', name: 'Jiangmen', x: 102, y: 110 },
+    { id: 'huizhou', name: 'Huizhou', x: 138, y: 98 },
+    { id: 'shantou', name: 'Shantou', x: 152, y: 100 },
+    { id: 'zhaoqing', name: 'Zhaoqing', x: 98, y: 94 },
+    { id: 'qingyuan', name: 'Qingyuan', x: 116, y: 82 },
+    { id: 'meizhou', name: 'Meizhou', x: 146, y: 86 },
+    { id: 'pingyuan', name: 'Pingyuan', x: 154, y: 84 },
+    { id: 'hengqin', name: 'Hengqin', x: 124, y: 114 },
+    { id: 'nansha', name: 'Guangzhou Nansha', x: 130, y: 110 },
+    { id: 'huadu', name: 'Guangzhou Huadu', x: 110, y: 86 },
+    { id: 'huangpu', name: 'Guangzhou Huangpu', x: 126, y: 88 },
+    { id: 'baiyun', name: 'Guangzhou Baiyun', x: 116, y: 90 },
+  ],
+  overseas: [
+    { id: 'tokyo', name: 'Tokyo, Japan', x: 210, y: 44, major: true },
+    { id: 'islamabad', name: 'Islamabad, Pakistan', x: 32, y: 68, major: true },
+    { id: 'bangkok', name: 'Bangkok, Thailand', x: 104, y: 140, major: true },
+    { id: 'phnompenh', name: 'Phnom Penh, Cambodia', x: 132, y: 146, major: true },
+    { id: 'kualalumpur', name: 'Kuala Lumpur, Malaysia', x: 90, y: 154, major: true },
+    { id: 'sydney', name: 'Sydney, Australia', x: 222, y: 144, major: true },
+    { id: 'losangeles', name: 'Los Angeles, USA', x: 18, y: 26, major: true },
+  ],
+  links: ['beijing', 'shanghai', 'urumqi', 'nyingchi', 'tokyo', 'islamabad', 'bangkok', 'kualalumpur', 'sydney', 'losangeles'],
 };

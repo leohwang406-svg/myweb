@@ -1963,6 +1963,186 @@ html.dark .hero-lede::first-line {
   }
 }
 
+/* ==========================================================================
+   Office network — a small schematic dot diagram in the About side column.
+   Abstract positions only: no map tiles, no boundaries, no geographic data.
+   ========================================================================== */
+.office-card {
+  overflow: hidden;
+}
+
+.office-card h3 {
+  margin-bottom: 0.3rem;
+}
+
+.office-sub {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  color: var(--on-ink-soft);
+}
+
+.office-map {
+  position: relative;
+  margin: 0.85rem 0 0.2rem;
+}
+
+.office-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.office-grid path {
+  fill: none;
+  stroke: var(--sand-rule);
+  stroke-width: 0.6;
+  stroke-dasharray: 1 7;
+}
+
+.office-links line {
+  stroke: var(--gold-lift);
+  stroke-width: 0.7;
+  opacity: 0.6;
+  stroke-dasharray: 2 7;
+  animation: office-flow 14s linear infinite;
+  animation-delay: calc(var(--i) * -1.1s);
+}
+
+@keyframes office-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.office-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  fill: var(--wine);
+  opacity: 0.78;
+  transition: fill 200ms ease, opacity 200ms ease, filter 200ms ease;
+}
+
+.office-dot.is-minor {
+  opacity: 0.5;
+}
+
+.office-dot.is-overseas {
+  fill: var(--gold-lift);
+}
+
+.office-dot.is-hq {
+  opacity: 1;
+}
+
+.office-dot.is-major {
+  animation: office-pulse 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.21s);
+}
+
+@keyframes office-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.55);
+    opacity: 0.42;
+  }
+}
+
+.office-dot.is-active {
+  fill: var(--wine);
+  opacity: 1;
+  transform: scale(2.1);
+  animation: none;
+  filter: drop-shadow(0 0 3px var(--gold-glow));
+}
+
+.office-dot.is-hq.is-active {
+  transform: scale(1.7);
+}
+
+.office-schematic {
+  position: absolute;
+  top: 0;
+  right: 0.1rem;
+  font-family: var(--font-ui);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+.office-readout {
+  display: block;
+  margin-top: 0.35rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--sand-deep);
+  font-family: var(--font-reading);
+  font-size: 0.82rem;
+  color: var(--wine);
+}
+
+.office-group-label {
+  display: block;
+  margin: 0.9rem 0 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-lift);
+}
+
+.office-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.45rem;
+}
+
+.office-chip {
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  padding: 0.04rem 0;
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  line-height: 1.6;
+  color: var(--on-ink-soft);
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.office-chip.is-hq-chip {
+  color: var(--wine);
+}
+
+.office-chip:hover,
+.office-chip:focus-visible,
+.office-chip.is-active {
+  color: var(--wine);
+  border-bottom-color: var(--gold-lift);
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .office-card {
+    max-width: 30rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office-links line,
+  .office-dot.is-major,
+  .office-dot.is-active {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1;
+  }
+}
+
 @media print {
   .site-nav,
   .reading-tools,

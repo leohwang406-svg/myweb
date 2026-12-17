@@ -1,6 +1,10 @@
 ---
 import SiteLayout from '~/layouts/SiteLayout.astro';
-import { site, about } from '~/data/site-copy';
+import { site, about, officeNetwork } from '~/data/site-copy';
+
+const { hq, china, overseas, links } = officeNetwork;
+const allPoints = [hq, ...china, ...overseas];
+const byId = Object.fromEntries(allPoints.map((p) => [p.id, p]));
 ---
 
 <SiteLayout
@@ -48,10 +52,6 @@ import { site, about } from '~/data/site-copy';
           </div>
         </div>
         <div class="fact-row">
-          <div class="fact-label">Offices</div>
-          <div class="fact-value">{site.offices}</div>
-        </div>
-        <div class="fact-row">
           <div class="fact-label">Languages</div>
           <div class="fact-value">{about.languages}</div>
         </div>
@@ -76,9 +76,61 @@ import { site, about } from '~/data/site-copy';
     </div>
 
     <aside class="page-side">
-      <div class="side-card tinted">
+      <div class="side-card tinted office-card" id="office-card">
         <h3>Firm offices</h3>
-        <span class="side-value">{site.offices}</span>
+        <span class="office-sub">{site.offices}</span>
+
+        <div class="office-map">
+          <svg
+            class="office-svg"
+            viewBox="0 0 260 160"
+            role="img"
+            aria-label="A schematic dot diagram of the firm's offices, centred on Guangzhou"
+          >
+            <g class="office-grid" aria-hidden="true">
+              <path d="M0 40H260M0 80H260M0 120H260M65 0V160M130 0V160M195 0V160" />
+            </g>
+            <g class="office-links" aria-hidden="true">
+              {
+                links.map((id, i) => (
+                  <line
+                    x1={hq.x}
+                    y1={hq.y}
+                    x2={byId[id].x}
+                    y2={byId[id].y}
+                    style={`--i:${i}`}
+                  />
+                ))
+              }
+            </g>
+            {
+              allPoints.map((p, i) => (
+                <circle
+                  class={`office-dot ${p.id === hq.id ? 'is-hq' : ''} ${p.major ? 'is-major' : 'is-minor'} ${overseas.some((o) => o.id === p.id) ? 'is-overseas' : ''}`}
+                  cx={p.x}
+                  cy={p.y}
+                  r={p.id === hq.id ? 4.4 : p.major ? 2.5 : 1.45}
+                  data-city={p.id}
+                  style={`--i:${i}`}
+                >
+                  <title>{p.name}</title>
+                </circle>
+              ))
+            }
+          </svg>
+          <span class="office-schematic" aria-hidden="true">SCHEMATIC · NOT TO SCALE</span>
+          <span class="office-readout" id="office-readout">Guangzhou · headquarters</span>
+        </div>
+
+        <span class="office-group-label">China · {china.length + 1}</span>
+        <div class="office-chips">
+          <button type="button" class="office-chip is-hq-chip" data-city={hq.id}>{hq.name}</button>
+          {china.map((p) => <button type="button" class="office-chip" data-city={p.id}>{p.name}</button>)}
+        </div>
+        <span class="office-group-label">Overseas · {overseas.length}</span>
+        <div class="office-chips">
+          {overseas.map((p) => <button type="button" class="office-chip" data-city={p.id}>{p.name}</button>)}
+        </div>
       </div>
 
       <div class="side-card side-toc">
@@ -92,3 +144,41 @@ import { site, about } from '~/data/site-copy';
 
   <p class="personal-note">{about.personalNote}</p>
 </SiteLayout>
+
+<script>
+  const card = document.getElementById('office-card');
+  if (card) {
+    const dots = Array.from(card.querySelectorAll('.office-dot'));
+    const chips = Array.from(card.querySelectorAll('.office-chip'));
+    const readout = document.getElementById('office-readout');
+    const names = Object.fromEntries(chips.map((c) => [c.dataset.city, (c.textContent || '').trim()]));
+    const fallback = 'Guangzhou · headquarters';
+    let pinned = null;
+
+    const show = (id, label) => {
+      dots.forEach((d) => d.classList.toggle('is-active', d.dataset.city === id));
+      chips.forEach((c) => c.classList.toggle('is-active', c.dataset.city === id));
+      if (readout) readout.textContent = label || fallback;
+    };
+
+    chips.forEach((c) => {
+      const id = c.dataset.city;
+      const reveal = () => show(id, names[id]);
+      c.addEventListener('mouseenter', reveal);
+      c.addEventListener('focus', reveal);
+      c.addEventListener('click', () => {
+        pinned = id;
+        reveal();
+      });
+    });
+
+    dots.forEach((d) => {
+      d.addEventListener('mouseenter', () => show(d.dataset.city, names[d.dataset.city]));
+    });
+
+    card.addEventListener('mouseleave', () => {
+      if (pinned) show(pinned, names[pinned]);
+      else show(null, fallback);
+    });
+  }
+</script>

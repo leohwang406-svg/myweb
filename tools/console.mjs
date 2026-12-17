@@ -81,7 +81,7 @@ const FIELDS = [
   { id: 'site.phone', kind: 'copy', group: '⑥ 联系方式与办公信息', section: 'site', key: 'phone', label: '联系电话', hint: '改这里会自动同步拨号链接', multiline: false },
   { id: 'site.firm', kind: 'copy', group: '⑥ 联系方式与办公信息', section: 'site', key: 'firm', label: '律所名称', hint: '', multiline: false },
   { id: 'site.basedIn', kind: 'copy', group: '⑥ 联系方式与办公信息', section: 'site', key: 'basedIn', label: '所在城市', hint: '', multiline: false },
-  { id: 'site.offices', kind: 'copy', group: '⑥ 联系方式与办公信息', section: 'site', key: 'offices', label: '办公室城市（完整）', hint: '', multiline: false },
+  { id: 'site.offices', kind: 'copy', group: '⑥ 联系方式与办公信息', section: 'site', key: 'offices', label: '办公室网络副标题（About 侧栏小地图上方）', hint: '', multiline: false },
   { id: 'site.officesShort', kind: 'copy', group: '⑥ 联系方式与办公信息', section: 'site', key: 'officesShort', label: '办公室城市（简写）', hint: '', multiline: false },
   { id: 'site.officesOther', kind: 'copy', group: '⑥ 联系方式与办公信息', section: 'site', key: 'officesOther', label: '其他办公室', hint: '', multiline: false },
   { id: 'site.address', kind: 'copy', group: '⑥ 联系方式与办公信息', section: 'site', key: 'address', label: '完整办公地址', hint: '', multiline: true },

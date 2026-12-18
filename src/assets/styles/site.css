@@ -2143,6 +2143,198 @@ html.dark .hero-lede::first-line {
   }
 }
 
+/* ==========================================================================
+   Responsive refinement — phones and tablets, both orientations.
+   Kept last so these rules win over the earlier, scattered breakpoints.
+   Three tiers: tablet portrait (761-1000), tablet landscape (1001-1180),
+   and phone (<=760).
+   ========================================================================== */
+
+/* Tablet portrait and small desktops: stop squeezing desktop columns into a
+   narrow width. Brand becomes a masthead, navigation gets its own ruled row. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .site-header .wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-block: 1.3rem 0.95rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    gap: 2rem;
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.86rem;
+  }
+
+  .local-clock {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    min-height: 0;
+  }
+
+  .hero-copy {
+    padding: 0.5rem 0 0;
+  }
+
+  .hero-lede {
+    font-size: 1.85rem;
+    max-width: 40rem;
+  }
+
+  .hero-portrait {
+    width: min(100%, 19rem);
+  }
+
+  .hero-vertical {
+    display: none;
+  }
+
+  .hero-strip {
+    margin-bottom: 2.6rem;
+  }
+
+  .strip-item {
+    padding: 1rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .strip-num {
+    font-size: 0.78rem;
+  }
+
+  .card-grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-grid.three > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .side-card {
+    font-size: 0.88rem;
+  }
+
+  .column-card ul {
+    font-size: 0.84rem;
+  }
+
+  /* The 34-office network needs room; let it span the whole side column. */
+  .office-card {
+    grid-column: 1 / -1;
+  }
+
+  .office-map {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+}
+
+/* Tablet landscape / small laptop: the three-card row is still too tight
+   inside the main column, so use two cards plus one full-width card. */
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .card-grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-grid.three > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .side-card {
+    font-size: 0.88rem;
+  }
+
+  .column-card ul {
+    font-size: 0.84rem;
+  }
+}
+
+/* Phones and small tablets: shorter hero, smaller standalone images,
+   slightly larger reading text for small screens. */
+@media (max-width: 760px) {
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 1.15rem;
+    font-size: 0.86rem;
+  }
+
+  .hero {
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-copy {
+    padding: 0.6rem 0 0;
+  }
+
+  .hero-lede {
+    font-size: 1.42rem;
+  }
+
+  .hero-portrait {
+    width: min(100%, 15rem);
+  }
+
+  .hero-actions {
+    margin-top: 1.4rem;
+    gap: 1.1rem;
+  }
+
+  .strip-item {
+    padding: 1rem 0.35rem;
+  }
+
+  .side-card {
+    font-size: 0.9rem;
+  }
+
+  .column-card ul {
+    font-size: 0.84rem;
+  }
+
+  .fact-list {
+    font-size: 0.9rem;
+  }
+
+  .contact-figure {
+    max-width: 13.5rem;
+  }
+
+  .office-map {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+
+  /* Keep the floating reading controls from covering a line of text. */
+  .reading-tools {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    transform: scale(0.86);
+    transform-origin: bottom right;
+  }
+}
+
+/* Very small phones: keep all five navigation links on one line. */
+@media (max-width: 380px) {
+  .site-nav {
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-tagline {
+    font-size: 0.68rem;
+  }
+}
+
 @media print {
   .site-nav,
   .reading-tools,

@@ -43,6 +43,29 @@ const fmt = (d?: Date) =>
   </div>
 
   <div class="page-grid">
+
+    <aside class="page-side">
+      <div class="side-card">
+        <h3>At a glance</h3>
+        <span class="side-label">Firm</span>
+        <span class="side-value">
+          {site.firm} ·
+          <a href={site.firmUrl} target="_blank" rel="noopener noreferrer">etrlawfirm.com</a>
+        </span>
+        <span class="side-label">Offices</span>
+        <span class="side-value">{site.officesShort}</span>
+        <span class="side-label">Email</span>
+        <span class="side-value"><a href={`mailto:${site.email}`}>{site.email}</a></span>
+      </div>
+
+      <div class="side-card side-toc">
+        <h3>On this page</h3>
+        <a href="#what-i-work-on">What I work on</a>
+        <a href="#the-columns">The columns</a>
+        <a href="#notes">Notes</a>
+      </div>
+    </aside>
+
     <div class="page-main">
       <h2 class="section-heading" id="what-i-work-on"><span class="section-num">1</span> What I work on</h2>
       <p class="section-note">{home.areaNote}</p>
@@ -96,27 +119,5 @@ const fmt = (d?: Date) =>
 
       <p class="back-link"><a href="/articles">All articles →</a> · <a href="/about">About me →</a></p>
     </div>
-
-    <aside class="page-side">
-      <div class="side-card">
-        <h3>At a glance</h3>
-        <span class="side-label">Firm</span>
-        <span class="side-value">
-          {site.firm} ·
-          <a href={site.firmUrl} target="_blank" rel="noopener noreferrer">etrlawfirm.com</a>
-        </span>
-        <span class="side-label">Offices</span>
-        <span class="side-value">{site.officesShort}</span>
-        <span class="side-label">Email</span>
-        <span class="side-value"><a href={`mailto:${site.email}`}>{site.email}</a></span>
-      </div>
-
-      <div class="side-card side-toc">
-        <h3>On this page</h3>
-        <a href="#what-i-work-on">What I work on</a>
-        <a href="#the-columns">The columns</a>
-        <a href="#notes">Notes</a>
-      </div>
-    </aside>
   </div>
 </SiteLayout>

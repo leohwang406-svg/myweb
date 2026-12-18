@@ -11,6 +11,38 @@ import { site, contact } from '~/data/site-copy';
   <h1 class="page-title">{contact.title}</h1>
 
   <div class="page-grid">
+
+    <aside class="page-side">
+      <figure class="contact-figure">
+        <img
+          src="/guangzhou-skyline.jpg"
+          alt="The Guangzhou skyline: Canton Tower, the East Tower and a bridge over the Pearl River"
+          width="667"
+          height="1000"
+        />
+      </figure>
+
+      <div class="side-card tinted">
+        <h3>What to include</h3>
+        {contact.whatToInclude.map((line) => <span class="side-value">{line}</span>)}
+      </div>
+
+      <div class="side-card">
+        <h3>Office</h3>
+        <span class="side-label">Guangzhou</span>
+        <span class="side-value">{site.addressShort}</span>
+        <span class="side-label">Our floors</span>
+        <span class="side-value">{site.floors}</span>
+      </div>
+
+      <div class="side-card side-toc">
+        <h3>Elsewhere</h3>
+        <a href="/services">Services</a>
+        <a href="/articles">Articles</a>
+        <a href="/about">About</a>
+      </div>
+    </aside>
+
     <div class="page-main">
       <div class="reading">
         <p class="lede">{contact.lede}</p>
@@ -47,36 +79,5 @@ import { site, contact } from '~/data/site-copy';
 
       <p class="back-link"><a href="/services">See the services →</a> · <a href="/">← Back home</a></p>
     </div>
-
-    <aside class="page-side">
-      <figure class="contact-figure">
-        <img
-          src="/guangzhou-skyline.jpg"
-          alt="The Guangzhou skyline: Canton Tower, the East Tower and a bridge over the Pearl River"
-          width="667"
-          height="1000"
-        />
-      </figure>
-
-      <div class="side-card tinted">
-        <h3>What to include</h3>
-        {contact.whatToInclude.map((line) => <span class="side-value">{line}</span>)}
-      </div>
-
-      <div class="side-card">
-        <h3>Office</h3>
-        <span class="side-label">Guangzhou</span>
-        <span class="side-value">{site.addressShort}</span>
-        <span class="side-label">Our floors</span>
-        <span class="side-value">{site.floors}</span>
-      </div>
-
-      <div class="side-card side-toc">
-        <h3>Elsewhere</h3>
-        <a href="/services">Services</a>
-        <a href="/articles">Articles</a>
-        <a href="/about">About</a>
-      </div>
-    </aside>
   </div>
 </SiteLayout>

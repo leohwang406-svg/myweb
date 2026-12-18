@@ -15,65 +15,6 @@ const byId = Object.fromEntries(allPoints.map((p) => [p.id, p]));
   <h1 class="page-title">{about.title}</h1>
 
   <div class="page-grid">
-    <div class="page-main">
-      <div class="profile">
-        <div class="portrait-frame">
-          <img class="portrait" src="/portrait-formal.jpg" alt="Portrait of Huang Tao" width="1200" height="1600" />
-        </div>
-        <div class="profile-text">
-          <p class="profile-name">Huang Tao</p>
-          <p class="profile-role">
-            Lawyer, {site.firm} · {site.basedIn}<br />
-            {about.role}
-          </p>
-        </div>
-      </div>
-
-      <div class="reading">
-        <p class="lede">{about.lede}</p>
-        <p>{about.body}</p>
-      </div>
-
-      <h2 class="section-heading"><span class="section-num">1</span> At a glance</h2>
-      <div class="fact-list">
-        <div class="fact-row">
-          <div class="fact-label">Firm</div>
-          <div class="fact-value">
-            {site.firm} ·
-            <a href={site.firmUrl} target="_blank" rel="noopener noreferrer">{site.firmLabel}</a>
-            <span class="fact-note">Guangzhou, Guangdong, China</span>
-          </div>
-        </div>
-        <div class="fact-row">
-          <div class="fact-label">Education</div>
-          <div class="fact-value">
-            {about.education}
-            <span class="fact-note">{about.educationNote}</span>
-          </div>
-        </div>
-        <div class="fact-row">
-          <div class="fact-label">Languages</div>
-          <div class="fact-value">{about.languages}</div>
-        </div>
-        <div class="fact-row">
-          <div class="fact-label">Admission</div>
-          <div class="fact-value">{about.admission}</div>
-        </div>
-      </div>
-
-      <h2 class="section-heading"><span class="section-num">2</span> The firm</h2>
-      <div class="reading">
-        <p><Fragment set:html={about.firmText1} /></p>
-        <p>{about.firmText2}</p>
-      </div>
-
-      <h2 class="section-heading"><span class="section-num">3</span> Getting in touch</h2>
-      <div class="reading">
-        <p><Fragment set:html={about.gettingInTouch} /></p>
-      </div>
-
-      <p class="back-link"><a href="/services">See the services →</a> · <a href="/articles">Browse the articles →</a></p>
-    </div>
 
     <aside class="page-side">
       <div class="side-card tinted office-card" id="office-card">
@@ -145,6 +86,66 @@ const byId = Object.fromEntries(allPoints.map((p) => [p.id, p]));
         <a href="/contact">Contact</a>
       </div>
     </aside>
+
+    <div class="page-main">
+      <div class="profile">
+        <div class="portrait-frame">
+          <img class="portrait" src="/portrait-formal.jpg" alt="Portrait of Huang Tao" width="1200" height="1600" />
+        </div>
+        <div class="profile-text">
+          <p class="profile-name">Huang Tao</p>
+          <p class="profile-role">
+            Lawyer, {site.firm} · {site.basedIn}<br />
+            {about.role}
+          </p>
+        </div>
+      </div>
+
+      <div class="reading">
+        <p class="lede">{about.lede}</p>
+        <p>{about.body}</p>
+      </div>
+
+      <h2 class="section-heading"><span class="section-num">1</span> At a glance</h2>
+      <div class="fact-list">
+        <div class="fact-row">
+          <div class="fact-label">Firm</div>
+          <div class="fact-value">
+            {site.firm} ·
+            <a href={site.firmUrl} target="_blank" rel="noopener noreferrer">{site.firmLabel}</a>
+            <span class="fact-note">Guangzhou, Guangdong, China</span>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Education</div>
+          <div class="fact-value">
+            {about.education}
+            <span class="fact-note">{about.educationNote}</span>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Languages</div>
+          <div class="fact-value">{about.languages}</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Admission</div>
+          <div class="fact-value">{about.admission}</div>
+        </div>
+      </div>
+
+      <h2 class="section-heading"><span class="section-num">2</span> The firm</h2>
+      <div class="reading">
+        <p><Fragment set:html={about.firmText1} /></p>
+        <p>{about.firmText2}</p>
+      </div>
+
+      <h2 class="section-heading"><span class="section-num">3</span> Getting in touch</h2>
+      <div class="reading">
+        <p><Fragment set:html={about.gettingInTouch} /></p>
+      </div>
+
+      <p class="back-link"><a href="/services">See the services →</a> · <a href="/articles">Browse the articles →</a></p>
+    </div>
   </div>
 
   <p class="personal-note">{about.personalNote}</p>

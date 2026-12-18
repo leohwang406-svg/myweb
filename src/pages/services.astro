@@ -131,6 +131,29 @@ const groups = [
   <h1 class="page-title">What I can help with</h1>
 
   <div class="page-grid">
+
+    <aside class="page-side">
+      <div class="side-card side-toc">
+        <h3>On this page</h3>
+        {groups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
+      </div>
+
+      <div class="side-card tinted">
+        <h3>How to start</h3>
+        <span class="side-label">Tell me</span>
+        <span class="side-value">
+          Your nationality and where you live; where the assets or the other party are; and which documents you already
+          have.
+        </span>
+        <span class="side-label">I will reply</span>
+        <span class="side-value">
+          With an honest view of whether I can help, the likely order of steps, and what is needed first.
+        </span>
+        <a href="mailto:leohwang@etrlawfirm.com">leohwang@etrlawfirm.com</a>
+      </div>
+
+    </aside>
+
     <div class="page-main">
       <div class="reading">
         <p class="lede">
@@ -172,27 +195,5 @@ const groups = [
 
       <p class="back-link"><a href="/">← Back home</a> · <a href="/articles">Browse the articles →</a></p>
     </div>
-
-    <aside class="page-side">
-      <div class="side-card side-toc">
-        <h3>On this page</h3>
-        {groups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
-      </div>
-
-      <div class="side-card tinted">
-        <h3>How to start</h3>
-        <span class="side-label">Tell me</span>
-        <span class="side-value">
-          Your nationality and where you live; where the assets or the other party are; and which documents you already
-          have.
-        </span>
-        <span class="side-label">I will reply</span>
-        <span class="side-value">
-          With an honest view of whether I can help, the likely order of steps, and what is needed first.
-        </span>
-        <a href="mailto:leohwang@etrlawfirm.com">leohwang@etrlawfirm.com</a>
-      </div>
-
-    </aside>
   </div>
 </SiteLayout>

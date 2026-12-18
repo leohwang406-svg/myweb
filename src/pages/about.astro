@@ -79,7 +79,11 @@ const byId = Object.fromEntries(allPoints.map((p) => [p.id, p]));
       <div class="side-card tinted office-card" id="office-card">
         <h3>Firm offices</h3>
         <span class="office-sub">{site.offices}</span>
+        <button type="button" class="office-toggle" id="office-toggle" aria-expanded="false" aria-controls="office-body">
+          Show all {china.length + overseas.length + 1} offices
+        </button>
 
+        <div class="office-body" id="office-body">
         <div class="office-map">
           <svg
             class="office-svg"
@@ -131,6 +135,7 @@ const byId = Object.fromEntries(allPoints.map((p) => [p.id, p]));
         <div class="office-chips">
           {overseas.map((p) => <button type="button" class="office-chip" data-city={p.id}>{p.name}</button>)}
         </div>
+        </div>
       </div>
 
       <div class="side-card side-toc">
@@ -180,5 +185,15 @@ const byId = Object.fromEntries(allPoints.map((p) => [p.id, p]));
       if (pinned) show(pinned, names[pinned]);
       else show(null, fallback);
     });
+
+    const toggle = document.getElementById('office-toggle');
+    const total = chips.length;
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const open = card.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Hide the network' : `Show all ${total} offices`;
+      });
+    }
   }
 </script>

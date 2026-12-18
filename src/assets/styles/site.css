@@ -2335,6 +2335,125 @@ html.dark .hero-lede::first-line {
   }
 }
 
+/* ==========================================================================
+   Side column placement.
+   These cards belong on the right, so keep them there whenever the screen can
+   afford two readable columns. On phones they become a compact row of cards
+   above the main text instead of sinking to the very bottom of the page.
+   ========================================================================== */
+
+/* Tablet portrait: a real, narrower right-hand column. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    gap: 1.75rem;
+  }
+
+  .page-side {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .office-card {
+    grid-column: auto;
+  }
+
+  .office-map {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .side-card {
+    padding: 1.1rem 1.15rem;
+  }
+}
+
+/* Tablet landscape / small laptop: give the main column a little more room. */
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 2.25rem;
+  }
+}
+
+/* Phones: compact two-across cards at the top of the content. */
+@media (max-width: 760px) {
+  .page-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .page-side {
+    order: -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .side-card {
+    padding: 0.9rem 0.95rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .side-card h3 {
+    margin-bottom: 0.55rem;
+    font-size: 0.95rem;
+  }
+
+  .side-value {
+    margin-bottom: 0.55rem;
+  }
+
+  .side-toc a {
+    padding: 0.28rem 0;
+    font-size: 0.8rem;
+  }
+
+  /* The Guangzhou photograph sits beside the cards instead of above them. */
+  .contact-figure {
+    max-width: none;
+    margin: 0;
+  }
+
+  /* The office network folds into one small card; tap to read the full list. */
+  .office-toggle {
+    display: inline-block;
+    appearance: none;
+    border: 0;
+    border-bottom: 1px solid var(--gold-lift);
+    background: none;
+    padding: 0.05rem 0;
+    margin-top: 0.55rem;
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+    color: var(--on-sand);
+    cursor: pointer;
+  }
+
+  .office-card:not(.is-open) .office-body {
+    display: none;
+  }
+
+  .office-card.is-open {
+    grid-column: 1 / -1;
+  }
+
+  .office-card.is-open .office-map {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 761px) {
+  .office-toggle {
+    display: none;
+  }
+}
+
 @media print {
   .site-nav,
   .reading-tools,

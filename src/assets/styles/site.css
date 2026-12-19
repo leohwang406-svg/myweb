@@ -2343,9 +2343,8 @@ html.dark .hero-lede::first-line {
 
 /* ==========================================================================
    Side column placement.
-   These cards belong on the right, so keep the desktop two-column layout at
-   every width. On phones the side column is simply narrower, never stacked
-   below the main text.
+   These cards belong on the right on tablets and desktops. On phones they are
+   hidden so the main text reads cleanly across the full width.
    ========================================================================== */
 
 /* Tablet portrait: a real, narrower right-hand column. */
@@ -2382,107 +2381,23 @@ html.dark .hero-lede::first-line {
   }
 }
 
-/* Phones: the same two-column layout as desktop, with the side column on the
-   right. It is narrowed so the main text still has room to breathe. */
+/* Phones: the right-hand column is hidden; the main text uses the full width.
+   Tablets and desktops keep the side column on the right. */
 @media (max-width: 760px) {
-  /* The side column floats at the top right; the main text wraps beside it
-     and then spreads across the full width below, leaving no empty column. */
   .page-grid {
-    display: flow-root;
+    display: block;
   }
 
   .page-side {
-    float: right;
-    width: 7.75rem;
-    margin: 0 0 0.85rem 0.85rem;
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
+    display: none;
   }
 
-  /* Long addresses must fit inside the narrower main column. */
   .page-main {
     overflow-wrap: break-word;
   }
 
-  /* Structured blocks start below the floating cards and use the full width;
-     only prose wraps beside them. */
-  .page-main .card-grid,
-  .page-main .fact-list,
-  .page-main .post-list,
-  .page-main .service-group,
-  .page-main .band,
-  .page-main .column-card {
-    clear: both;
-  }
-
   .contact-line {
     font-size: 0.9em;
-  }
-
-  .side-card {
-    padding: 0.6rem;
-    font-size: 0.68rem;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-  }
-
-  .side-card h3 {
-    margin-bottom: 0.45rem;
-    font-size: 0.84rem;
-  }
-
-  .side-label {
-    font-size: 0.58rem;
-  }
-
-  .side-value {
-    margin-bottom: 0.5rem;
-  }
-
-  .side-toc a {
-    padding: 0.22rem 0;
-    font-size: 0.68rem;
-  }
-
-  .contact-figure {
-    max-width: none;
-    margin: 0;
-  }
-
-  /* Keep the office network folded so the narrow column stays readable. */
-  .office-toggle {
-    display: inline-block;
-    appearance: none;
-    border: 0;
-    border-bottom: 1px solid var(--gold-lift);
-    background: none;
-    padding: 0.05rem 0;
-    margin-top: 0.45rem;
-    font-family: var(--font-ui);
-    font-size: 0.6rem;
-    letter-spacing: 0.02em;
-    color: var(--on-sand);
-    cursor: pointer;
-  }
-
-  .office-sub {
-    font-size: 0.6rem;
-  }
-
-  .office-card:not(.is-open) .office-body {
-    display: none;
-  }
-
-  .office-chip {
-    font-size: 0.58rem;
-  }
-}
-
-/* Very small phones: keep the About portrait inside the narrower main column. */
-@media (max-width: 380px) {
-  .portrait {
-    width: 9rem;
-    height: 11.5rem;
   }
 }
 

@@ -31,11 +31,11 @@ Tax is separate: Article 6 of the Deed Tax Law exempts a statutory heir acquirin
 
 These are alternatives, not stages.
 
-**Route one (set 一)** applies where a notarial certificate of inheritance or acceptance of a legacy, other notarial material, or an effective legal instrument confirms the facts.
+**Route one** applies where a notarial certificate of inheritance or acceptance of a legacy, other notarial material, or an effective legal instrument confirms the facts.
 
-**Route two (set 二)** applies to statutory succession without such document. If the deceased has an estate administrator, the guide allows the administrator and the heir or legatee to attend jointly for verification, but lists no document for the administrator.
+**Route two** applies to statutory succession without such document. If the deceased has an estate administrator, the guide allows the administrator and the heir or legatee to attend jointly for verification, but lists no document for the administrator.
 
-**Route three (set 三)** applies to testamentary succession or a legacy without such document. A will alone does not take a file into route one.
+**Route three** applies to testamentary succession or a legacy without such document. A will alone does not take a file into route one.
 
 ## 4. Checklist one: a notarial document or an effective legal instrument already exists
 
@@ -91,7 +91,7 @@ Under the guide, materials obtainable through data sharing are exempt from submi
 
 **How to read this table.** The guide names particular will forms; it does not say any foreign will fits. All statutory heirs must attend under item 7 unless an exception applies; distance alone is not one. Item 10 also requires the witnesses to attend; item 8 covers partial renunciation only.
 
-A note after set (三) applies also to set (二): if a first-order heir exists, no second-order heir need attend or file material. The applicant must promise that the submitted material is true and valid, and bears corresponding legal responsibility for loss caused by a false promise.
+A note after checklist three applies also to checklist two: if a first-order heir exists, no second-order heir need attend or file material. The applicant must promise that the submitted material is true and valid, and bears corresponding legal responsibility for loss caused by a false promise.
 
 ## 7. Where the foreign element adds material
 

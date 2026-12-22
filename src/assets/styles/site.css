@@ -37,7 +37,9 @@
 
   --reading-scale: 1;
   --page: 72rem;
-  --measure: 48rem;
+  /* Article column width. Nearly the full 72rem page: all articles, including
+     future ones, read from this single value through .narrow. */
+  --measure: 64rem;
 }
 
 html.dark {
